@@ -106,7 +106,48 @@
     return { rule: ['free', 'pair', 'trio', 'full', 'custom'].includes(raw.rule) ? raw.rule : 'free', count: Math.min(12, people(raw.count)), customCounts: normalizeCustomCounts(raw.customCounts), avoidRound: raw.avoidRound !== false, avoidDays: [0, 3, 7, 14].includes(Number(raw.avoidDays)) ? Number(raw.avoidDays) : 3 };
   }
   const CATALOG_VERSION = 7;
-  function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2 }, week: {}, history: [], savedFilters: [], drawn: [], draw: normalizeDrawSettings(), shoppingChecked: [], weekShoppingChecked: [] }; }
+  // scale 表示实际制作多少道原配方，与用餐人数分开存储。
+  function normalizePortions(raw, ids) {
+    const result = {};
+    for (const id of ids) {
+      const value = raw?.[id];
+      if (!value || typeof value !== 'object') continue;
+      const mode = ['auto', 'small', 'large', 'manual'].includes(value.mode) ? value.mode : 'auto';
+      const scale = num(value.scale, null, 100);
+      // 无效固定用量恢复自动推荐，避免把错误输入当成一整道。
+      if ((mode === 'manual' || value.locked === true) && !(scale > 0)) continue;
+      result[id] = { mode, scale: scale > 0 ? scale : 1, locked: mode === 'manual' || value.locked === true };
+    }
+    return result;
+  }
+  function planPortions(dishes, diners, raw = {}) {
+    const p = people(diners), saved = normalizePortions(raw, dishes.map(d => d.id));
+    const shared = dishes.filter(d => !['汤羹', '主食'].includes(d.category)).length;
+    const counts = Object.fromEntries(['汤羹', '主食'].map(t => [t, dishes.filter(d => d.category === t).length]));
+    return Object.fromEntries(dishes.map(d => {
+      // 合餐菜共同分配每人约 2 份配方份量；汤与主食分别分摊。
+      // 四分之一道为推荐步长，避免人数稍变就产生零碎采购用量。
+      const share = counts[d.category] ? 1 / counts[d.category] : Math.min(1, 2 / shared);
+      const recommended = Math.min(100, Math.max(.25, Math.round(p * share / d.servings * 4) / 4));
+      const prior = saved[d.id] || { mode: 'auto', locked: false };
+      const multiplier = prior.mode === 'small' ? .75 : prior.mode === 'large' ? 1.25 : 1;
+      const scale = prior.locked ? prior.scale : Math.min(100, Math.max(.25, Math.round(recommended * multiplier * 4) / 4));
+      return [d.id, { mode: prior.mode, scale, locked: prior.locked }];
+    }));
+  }
+  function freezePortions(dishes, diners, raw, legacy = false) {
+    const portions = planPortions(dishes, diners, raw);
+    return Object.fromEntries(dishes.map(d => [d.id, { mode: 'manual', scale: legacy ? people(diners) / d.servings : portions[d.id].scale, locked: true }]));
+  }
+  function remapPortions(raw, fromIds, toIds) {
+    const clean = normalizePortions(raw, fromIds);
+    return Object.fromEntries(fromIds.flatMap((id, i) => clean[id] && toIds[i] ? [[toIds[i], { ...clean[id] }]] : []));
+  }
+  function mealEntries(dishes, diners, raw) {
+    const portions = planPortions(dishes, diners, raw);
+    return dishes.map(dish => ({ dish, scale: portions[dish.id].scale }));
+  }
+  function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2, portions: {} }, week: {}, history: [], savedFilters: [], drawn: [], draw: normalizeDrawSettings(), shoppingChecked: [], weekShoppingChecked: [] }; }
   function applyCatalogUpdates(state, seed) {
     let version = num(state.catalogVersion, 1) || 1;
     if (version >= CATALOG_VERSION) return state;
@@ -158,15 +199,21 @@
     state.catalogVersion = num(raw.catalogVersion, 1);
     state.filters = normalizeFilters(raw.filters);
     state.favorites = refs(raw.favorites);
-    state.meal = { ids: refs(raw.meal?.ids), people: people(raw.meal?.people), locked: refs(raw.meal?.locked).filter(id => raw.meal?.ids?.includes(id)) };
+    state.meal = { ids: refs(raw.meal?.ids), people: people(raw.meal?.people), locked: refs(raw.meal?.locked).filter(id => raw.meal?.ids?.includes(id)), portions: normalizePortions(raw.meal?.portions, refs(raw.meal?.ids)) };
     if (raw.reviews && typeof raw.reviews === 'object') for (const d of dishes) if (raw.reviews[d.id]) state.reviews[d.id] = { rating: Math.min(5, Math.round(num(raw.reviews[d.id].rating, 0, 5))), note: text(raw.reviews[d.id].note) };
-    if (raw.week && typeof raw.week === 'object' && !Array.isArray(raw.week)) for (const [key, value] of Object.entries(raw.week).slice(0, 3000)) if (slotValid(key) && value && typeof value === 'object') state.week[key] = { ids: refs(value.ids), people: people(value.people) };
-    if (Array.isArray(raw.history)) state.history = raw.history.slice(0, 1000).filter(h => h && validDate(h.date)).map((h, index) => ({ id: /^[\w-]+$/.test(h.id) ? String(h.id).slice(0, 80) : `record-${index}`, date: h.date, title: text(h.title, 80) || '好好吃的一餐', people: people(h.people), note: text(h.note), dishes: Array.isArray(h.dishes) ? h.dishes.slice(0, 100).map(normalizeDish) : [] })).filter(h => h.dishes.length);
+    if (raw.week && typeof raw.week === 'object' && !Array.isArray(raw.week)) for (const [key, value] of Object.entries(raw.week).slice(0, 3000)) if (slotValid(key) && value && typeof value === 'object') state.week[key] = { ids: refs(value.ids), people: people(value.people), portions: normalizePortions(value.portions, refs(value.ids)) };
+    if (Array.isArray(raw.history)) state.history = raw.history.slice(0, 1000).filter(h => h && validDate(h.date)).map((h, index) => {
+      const snapshot = Array.isArray(h.dishes) ? h.dishes.slice(0, 100).map(normalizeDish) : [];
+      return { id: /^[\w-]+$/.test(h.id) ? String(h.id).slice(0, 80) : `record-${index}`, date: h.date, title: text(h.title, 80) || '好好吃的一餐', people: people(h.people), note: text(h.note), dishes: snapshot,
+        portions: h.portions ? normalizePortions(h.portions, snapshot.map(d => d.id)) : freezePortions(snapshot, h.people, {}, true) };
+    }).filter(h => h.dishes.length);
     if (Array.isArray(raw.savedFilters)) state.savedFilters = raw.savedFilters.slice(0, 30).filter(f => f && text(f.name)).map((f, index) => ({ id: `filter-${index}`, name: text(f.name, 40), filters: normalizeFilters(f.filters) }));
     state.drawn = refs(raw.drawn);
     state.draw = normalizeDrawSettings(raw.draw || {});
     state.shoppingChecked = Array.isArray(raw.shoppingChecked) ? raw.shoppingChecked.slice(0, 2000).map(x => text(x, 150)).filter(Boolean) : [];
     state.weekShoppingChecked = Array.isArray(raw.weekShoppingChecked) ? raw.weekShoppingChecked.slice(0, 2000).map(x => text(x, 170)).filter(Boolean) : [];
+    if (!raw.meal?.portions) state.shoppingChecked = [];
+    if (Object.values(raw.week || {}).some(slot => slot && !slot.portions)) state.weekShoppingChecked = [];
     return state;
   }
   function aggregate(entries) {
@@ -174,9 +221,10 @@
     const missing = Object.fromEntries(NUTRIENTS.map(k => [k, 0]));
     let cost = 0, missingCost = 0;
     const items = new Map();
-    for (const { dish, people: p = 2 } of entries) {
-      const factor = people(p) / dish.servings;
-      for (const k of NUTRIENTS) { if (dish.nutrition[k] === null) missing[k]++; else totals[k] += dish.nutrition[k] * people(p); }
+    for (const { dish, people: p = 2, scale } of entries) {
+      const explicit = num(scale, null, 100);
+      const factor = explicit > 0 ? explicit : people(p) / dish.servings;
+      for (const k of NUTRIENTS) { if (dish.nutrition[k] === null) missing[k]++; else totals[k] += dish.nutrition[k] * dish.servings * factor; }
       if (dish.cost === null) missingCost++; else cost += dish.cost * factor;
       if (dish.shoppingExcluded) continue;
       for (const ingredient of dish.ingredients) {
@@ -194,7 +242,7 @@
       }
     }
     return { nutrition: Object.fromEntries(NUTRIENTS.map(k => [k, round(totals[k])])), missing, cost: round(cost), missingCost,
-      shopping: [...items.values()].map(r => ({ ...r, amount: round(r.amount) })).sort((a, b) => ['主料', '辅料', '调味'].indexOf(a.role) - ['主料', '辅料', '调味'].indexOf(b.role)) };
+      shopping: [...items.values()].map(r => ({ ...r, amount: round(r.amount), purchaseAmount: ['个', '只', '颗', '枚', '根', '条', '片', '块', '棵', '头', '袋', '盒', '包', '瓶', '罐', '把', '束', '节'].includes(r.unit) ? Math.ceil(r.amount - 1e-9) : round(r.amount) })).sort((a, b) => ['主料', '辅料', '调味'].indexOf(a.role) - ['主料', '辅料', '调味'].indexOf(b.role)) };
   }
   function shuffle(array, random = Math.random) { const a = [...array]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   const RULES = { pair: ['荤菜', '素菜'], trio: ['荤菜', '素菜', '汤羹'], full: ['荤菜', '素菜', '汤羹', '主食'] };
@@ -236,9 +284,10 @@
     state.favorites = state.favorites.filter(x => x !== id);
     state.meal.ids = state.meal.ids.filter(x => x !== id);
     state.meal.locked = state.meal.locked.filter(x => x !== id);
+    if (state.meal.portions) delete state.meal.portions[id];
     state.drawn = state.drawn.filter(x => x !== id);
     delete state.reviews[id];
-    for (const [key, slot] of Object.entries(state.week)) { slot.ids = slot.ids.filter(x => x !== id); if (!slot.ids.length) delete state.week[key]; }
+    for (const [key, slot] of Object.entries(state.week)) { slot.ids = slot.ids.filter(x => x !== id); if (slot.portions) delete slot.portions[id]; if (!slot.ids.length) delete state.week[key]; }
     return state;
   }
   function encodeShare(payload) { const bytes = new TextEncoder().encode(JSON.stringify(payload)); let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -248,7 +297,7 @@
       if (raw.v !== 1 || !Array.isArray(raw.dishes) || !raw.dishes.length || raw.dishes.length > 50) throw new Error();
       const dishes = raw.dishes.map(normalizeDish);
       if (new Set(dishes.map(d => d.id)).size !== dishes.length) throw new Error();
-      return { people: people(raw.people), dishes };
+      return { people: people(raw.people), dishes, portions: raw.portions ? normalizePortions(raw.portions, dishes.map(d => d.id)) : freezePortions(dishes, raw.people, {}, true) };
     } catch { throw new Error('分享链接中的菜单无法读取，请重新分享。'); }
   }
   function mergeDishes(state, incoming) {
@@ -266,5 +315,5 @@
     state.dishes = target;
     return resultIds;
   }
-  return { VERSION, TYPES, NUTRIENTS, FACETS, RULES, clone, text, list, num, people, split, round, safeImage, normalizeDish, defaultFilters, normalizeFilters, normalizeCustomCounts, normalizeDrawSettings, matches, filterDishes, defaultState, normalizeState, applyCatalogUpdates, aggregate, shuffle, drawMeal, dateKey, validDate, addDays, monday, removeDish, encodeShare, decodeShare, mergeDishes };
+  return { VERSION, TYPES, NUTRIENTS, FACETS, RULES, clone, text, list, num, people, split, round, safeImage, normalizeDish, defaultFilters, normalizeFilters, normalizeCustomCounts, normalizeDrawSettings, normalizePortions, planPortions, freezePortions, remapPortions, mealEntries, matches, filterDishes, defaultState, normalizeState, applyCatalogUpdates, aggregate, shuffle, drawMeal, dateKey, validDate, addDays, monday, removeDish, encodeShare, decodeShare, mergeDishes };
 });

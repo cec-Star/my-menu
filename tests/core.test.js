@@ -16,7 +16,7 @@ test('all initial recipes are valid and full backup round-trips', () => {
   const s = setup();
   assert.equal(s.dishes.length, 85);
   s.meal.ids = ['dish-1']; s.meal.locked = ['dish-1']; s.favorites = ['dish-1'];
-  s.week['2026-12-04_dinner'] = { ids: ['dish-1'], people: 3 };
+  s.week['2026-12-04_dinner'] = { ids: ['dish-1'], people: 3, portions: {} };
   assert.deepEqual(C.normalizeState(JSON.parse(JSON.stringify(s))), s);
 });
 test('search covers names, ingredients, aliases and multiple words', () => {

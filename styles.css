@@ -11,3 +11,8 @@
 @media(max-width:850px){.meal-aside{max-height:none;overflow:visible}}
 @media(max-width:560px){.ingredient-filter{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.meal-entry{min-width:0;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px}.meal-entry .meal-item{border-bottom:0;margin-bottom:0}.portion-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px;padding:5px 0 0}.portion-controls label{display:flex;align-items:center;gap:6px;max-width:100%;flex-wrap:wrap}.portion-controls select{max-width:200px;padding:5px 7px;font-size:12px}.portion-controls input[type=number]{width:76px;padding:5px 7px}.portion-lock{color:var(--olive)}.portion-help{font-size:12px;color:var(--muted);padding:12px;background:var(--olive-soft);border-radius:10px}.portion-help summary{cursor:pointer;color:var(--olive)}.portion-help p{margin-top:8px}.slot-portion-item{padding:12px 0;border-bottom:1px solid var(--line)}.shopping-row{gap:12px;align-items:flex-start}.shopping-row>span{max-width:62%;text-align:right;overflow-wrap:anywhere}.meal-item-info{min-width:0}.meal-item-info small{white-space:normal}
+@media(max-width:560px){.portion-controls{gap:8px;font-size:11px}.portion-controls select{max-width:180px;font-size:11px}.portion-controls input[type=number]{width:65px}.shopping-row>span{max-width:56%}}
+
+.meal-ingredients{font-size:12px;color:var(--muted);margin-top:8px}.meal-ingredients summary{cursor:pointer}.meal-ingredients ul{padding-left:20px;margin:6px 0}

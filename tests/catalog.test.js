@@ -55,7 +55,10 @@ test('upgrading an old catalog adds the batch, cleans deleted references and kee
   assert.equal(s.history[0].dishes[0].name, '麻辣香锅'); assert.equal(s.reviews['dish-1'].rating, 5);
   assert.equal(s.dishes[0].note, '保留我的番茄炒蛋配方');
   assert.deepEqual(s.shoppingChecked, []); assert.deepEqual(s.weekShoppingChecked, []);
-  assert.deepEqual(C.normalizeState(JSON.parse(JSON.stringify(s))), s);
+  const restored = C.normalizeState(JSON.parse(JSON.stringify(s)));
+  assert.deepEqual(restored.meal.portions, {});
+  assert.equal(restored.history[0].portions['dish-4'].scale, 1);
+  assert.deepEqual(C.normalizeState(JSON.parse(JSON.stringify(restored))), restored);
 });
 test('catalog update keeps custom same-name recipes, renames beef and avoids restoring user deletions', () => {
   const s = oldState(); C.removeDish(s, 'dish-2');
