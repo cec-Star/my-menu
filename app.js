@@ -12,7 +12,7 @@
   let saveTimer, searchTimer, drawing = false, lastFocus;
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    state = stored ? C.normalizeState(JSON.parse(stored)) : C.defaultState(MenuSeed);
+    state = stored ? C.applyCatalogUpdates(C.normalizeState(JSON.parse(stored)), MenuSeed) : C.defaultState(MenuSeed);
   } catch (error) {
     state = C.defaultState(MenuSeed);
     try { const old = localStorage.getItem(STORAGE_KEY); if (old) localStorage.setItem(`${STORAGE_KEY}-recovery-${Date.now()}`, old); } catch {}
@@ -49,6 +49,8 @@
   }
   function renderFilterChips() {
     const f = state.filters;
+    const mainIngredients = [...new Set(state.dishes.flatMap(d => d.ingredients.filter(i => i.role === '主料').map(i => i.name)))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+    $('mainIngredientSelect').innerHTML = '<option value="">选择主料加入条件…</option>' + mainIngredients.map(name => `<option value="${e(name)}">${e(name)}</option>`).join('');
     $('categoryFilters').innerHTML = `<button class="chip ${!f.categories.length ? 'active' : ''}" data-action="category" data-value="" aria-pressed="${!f.categories.length}">全部菜品</button>` + C.TYPES.map(type => `<button class="chip ${f.categories.includes(type) ? 'active' : ''}" data-action="category" data-value="${e(type)}" aria-pressed="${f.categories.includes(type)}">${e(type)}</button>`).join('');
     $('facetFilters').innerHTML = C.FACETS.map(k => `<div class="facet-row"><span class="facet-label">${labels[k]}</span><div class="chip-row" role="group" aria-label="${labels[k]}">${[...new Set([...state.dishes.flatMap(d => d[k]), ...f[k]])].map(v => `<button class="chip ${f[k].includes(v) ? 'active' : ''}" data-action="facet" data-key="${k}" data-value="${e(v)}" aria-pressed="${f[k].includes(v)}">${e(v)}</button>`).join('')}</div></div>`).join('');
     $('savedFilters').innerHTML = state.savedFilters.map(s => `<span class="saved-filter"><button data-action="load-filter" ${idAttr(s.id)}>${e(s.name)}</button><button data-action="delete-filter" ${idAttr(s.id)} aria-label="删除检索 ${e(s.name)}">×</button></span>`).join('');
@@ -99,7 +101,7 @@
     $('mealAside').innerHTML = `<div class="panel"><div class="aside-heading"><h3>🍽 本餐搭配</h3><span>${state.meal.ids.length} 道菜</span></div><p class="aside-subtitle">把喜欢的味道，放在同一张餐桌上。</p>${mealList(true)}<div class="meal-info-line"><label for="asidePeople">用餐人数</label><input id="asidePeople" data-setting="people" type="number" min="1" max="50" step="1" value="${state.meal.people}"></div>${nutritionGrid(total.nutrition, total.missing, state.meal.people)}<p class="nutrition-note">以上为每人合计 · 估算</p><div class="aside-actions">${button('view-meal', '查看搭配与采购清单 →', '', 'primary')}${button('draw', '🎲 随机搭配', drawing ? 'disabled' : '', 'mobile-draw')}</div>${drawPanel()}</div>`;
   }
   function shoppingMarkup(total, checked, prefix = '') {
-    if (!total.shopping.length) return '<p class="muted small">加入菜品后，这里会自动合并食材与用量。</p>';
+    if (!total.shopping.length) return '<p class="muted small">暂无需要采购的食材。米饭不计入采购清单。</p>';
     let group = '';
     return total.shopping.map(r => {
       const head = group !== r.role ? `<h4 class="shopping-group">${e(r.role)}${r.role === '调味' ? ' · 先检查家中存量' : ''}</h4>` : ''; group = r.role;
@@ -109,7 +111,7 @@
   }
   function renderMeal() {
     const total = getMealTotal(), countTypes = C.TYPES.map(t => [t, selectedDishes().filter(d => d.category === t).length]).filter(([, n]) => n);
-    $('mealContent').innerHTML = `<div class="two-columns"><div class="panel"><div class="panel-heading"><div><h3>这一餐的菜单</h3><p>锁定保留的菜，单独换掉还没想好的那道。</p></div><label class="inline-label">用餐人数<input type="number" min="1" max="50" step="1" value="${state.meal.people}" data-setting="people" aria-label="用餐人数"></label></div>${mealList()}<div class="meal-summary">${countTypes.map(([t, n]) => `<span class="summary-tag">${t} ${n}</span>`).join('')}</div><div class="nutrition-note">按人数等比例调整每道配方，不自动限制总食量。预计食材成本：${total.missingCost ? '已知部分 ' : ''}¥${total.cost}${total.missingCost ? `（${total.missingCost} 道待补充）` : ''}；菜品可并行制作，烹饪时间不简单相加。</div><h4 class="spaced">每人营养合计 · 估算</h4>${nutritionGrid(total.nutrition, total.missing, state.meal.people)}${nutritionNote(total)}<div class="action-row spaced">${button('record-meal', '✓ 记为吃过', state.meal.ids.length ? '' : 'disabled', 'primary')}${button('share-meal', '分享本餐', state.meal.ids.length ? '' : 'disabled')}${button('copy-meal', '复制菜单', state.meal.ids.length ? '' : 'disabled')}${button('clear-meal', '清空', state.meal.ids.length ? '' : 'disabled', 'danger')}</div>${drawPanel()}</div><div class="panel"><div class="panel-heading"><div><h3>采购清单</h3><p>同名同单位合并；千克 / 升自动换算。</p></div>${button('copy-shopping', '复制清单', state.meal.ids.length ? '' : 'disabled', 'small')}</div>${shoppingMarkup(total, state.shoppingChecked)}<div class="action-row spaced">${button('clear-shopping', '重置勾选', '', 'small')}${button('export-shopping', '下载清单', total.shopping.length ? '' : 'disabled', 'small')}</div></div></div>`;
+    $('mealContent').innerHTML = `<div class="two-columns"><div class="panel"><div class="panel-heading"><div><h3>这一餐的菜单</h3><p>锁定保留的菜，单独换掉还没想好的那道。</p></div><label class="inline-label">用餐人数<input type="number" min="1" max="50" step="1" value="${state.meal.people}" data-setting="people" aria-label="用餐人数"></label></div>${mealList()}<div class="meal-summary">${countTypes.map(([t, n]) => `<span class="summary-tag">${t} ${n}</span>`).join('')}</div><div class="nutrition-note">按人数等比例调整每道配方，不自动限制总食量。预计食材成本：${total.missingCost ? '已知部分 ' : ''}¥${total.cost}${total.missingCost ? `（${total.missingCost} 道待补充）` : ''}；菜品可并行制作，烹饪时间不简单相加。</div><h4 class="spaced">每人营养合计 · 估算</h4>${nutritionGrid(total.nutrition, total.missing, state.meal.people)}${nutritionNote(total)}<div class="action-row spaced">${button('record-meal', '✓ 记为吃过', state.meal.ids.length ? '' : 'disabled', 'primary')}${button('share-meal', '分享本餐', state.meal.ids.length ? '' : 'disabled')}${button('copy-meal', '复制菜单', state.meal.ids.length ? '' : 'disabled')}${button('clear-meal', '清空', state.meal.ids.length ? '' : 'disabled', 'danger')}</div>${drawPanel()}</div><div class="panel"><div class="panel-heading"><div><h3>采购清单</h3><p>同名同单位合并；千克 / 升自动换算。</p></div>${button('copy-shopping', '复制清单', total.shopping.length ? '' : 'disabled', 'small')}</div>${shoppingMarkup(total, state.shoppingChecked)}<div class="action-row spaced">${button('clear-shopping', '重置勾选', '', 'small')}${button('export-shopping', '下载清单', total.shopping.length ? '' : 'disabled', 'small')}</div></div></div>`;
   }
   function renderWeek() {
     const today = C.dateKey();
@@ -181,7 +183,7 @@
       try {
         if (!editorId && state.dishes.length >= 500) throw new Error('最多保存 500 道菜，请先整理菜谱。');
         const ingredientRows = [...document.querySelectorAll('.ingredient-editor')].map(row => ({ name: row.querySelector('.ing-name').value, amount: row.querySelector('.ing-amount').value === '' ? null : Number(row.querySelector('.ing-amount').value), unit: row.querySelector('.ing-unit').value, role: row.querySelector('.ing-role').value }));
-        const next = C.normalizeDish({ id: editorId || uid('dish'), name: value('name'), category: value('category'), emoji: value('emoji'), note: value('note'), image: value('image'), servings: value('servings'), prepMinutes: value('prepMinutes'), cookMinutes: value('cookMinutes'), difficulty: value('difficulty'), cost: value('cost'), ingredients: ingredientRows, steps: String(value('steps')).split('\n').map(s => s.trim()).filter(Boolean), ...Object.fromEntries(['tastes', 'methods', 'scenes', 'tags', 'tools', 'allergens'].map(k => [k, C.split(value(k))])), substitutions: value('substitutions'), nutrition: Object.fromEntries(C.NUTRIENTS.map(k => [k, value('n-' + k)])), nutritionSource: value('nutritionSource'), createdAt: found?.createdAt || Date.now() });
+        const next = C.normalizeDish({ shoppingExcluded: found?.shoppingExcluded === true, id: editorId || uid('dish'), name: value('name'), category: value('category'), emoji: value('emoji'), note: value('note'), image: value('image'), servings: value('servings'), prepMinutes: value('prepMinutes'), cookMinutes: value('cookMinutes'), difficulty: value('difficulty'), cost: value('cost'), ingredients: ingredientRows, steps: String(value('steps')).split('\n').map(s => s.trim()).filter(Boolean), ...Object.fromEntries(['tastes', 'methods', 'scenes', 'tags', 'tools', 'allergens'].map(k => [k, C.split(value(k))])), substitutions: value('substitutions'), nutrition: Object.fromEntries(C.NUTRIENTS.map(k => [k, value('n-' + k)])), nutritionSource: value('nutritionSource'), createdAt: found?.createdAt || Date.now() });
         if (editorId) state.dishes[state.dishes.findIndex(x => x.id === editorId)] = next; else state.dishes.push(next);
         state.shoppingChecked = []; state.weekShoppingChecked = [];
         closeDialog(); changed(); toast('菜谱已保存');
@@ -220,6 +222,7 @@
   }
   function shareMeal() {
     if (!state.meal.ids.length) return toast('先选择几道菜');
+    if (state.meal.ids.length > 50) return toast('分享链接最多包含 50 道菜，请分餐分享或复制菜单文字');
     const dishes = selectedDishes().map(d => ({ ...C.clone(d), image: d.image.startsWith('data:') ? '' : d.image }));
     const hash = C.encodeShare({ v: 1, people: state.meal.people, dishes });
     const url = `${location.href.split('#')[0]}#meal=${hash}`;
@@ -238,7 +241,7 @@
   function clearShareHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch { location.hash = ''; } }
   function previewImport(raw) {
     let backup = null, dishes;
-    if (raw?.version !== undefined) { backup = C.normalizeState(raw); dishes = backup.dishes; }
+    if (raw?.version !== undefined) { backup = C.applyCatalogUpdates(C.normalizeState(raw), MenuSeed); dishes = backup.dishes; }
     else { const input = Array.isArray(raw) ? raw : raw?.dishes; if (!Array.isArray(input) || input.length > 500) throw new Error('菜谱文件需为数组或含 dishes 数组的对象（最多 500 道）'); dishes = input.map(C.normalizeDish); if (new Set(dishes.map(d => d.id)).size !== dishes.length) throw new Error('导入菜谱中存在重复 ID'); }
     pendingImport = { backup, dishes };
     openDialog('预览导入内容', `<div class="dialog-body"><div class="notice">已通过格式校验：${dishes.length} 道菜${backup ? `、${backup.history.length} 条饮食记录、${Object.keys(backup.week).length} 餐周计划` : ''}。</div><div class="history-dishes">${dishes.slice(0, 20).map(d => `<span>${e(d.name)}</span>`).join('')}${dishes.length > 20 ? '<span>…</span>' : ''}</div><p class="small">合并只导入菜谱，保留当前收藏和计划。相同 ID 且内容一致会跳过，内容不同时另存新菜。</p>${backup ? '<p class="small spaced">恢复完整备份将替换当前所有数据。建议先导出当前备份。</p><label class="checkbox-line spaced"><input id="confirmRestore" type="checkbox">我已确认用此备份替换当前数据</label>' : ''}</div>`, button('close-dialog', '取消') + button('export-all', '先导出当前备份') + (backup ? '<button class="button danger" id="restoreBackup" disabled>恢复完整备份</button>' : '') + '<button class="button primary" id="mergeImport">合并菜谱</button>');
@@ -357,6 +360,12 @@
   });
   for (const [id, key] of Object.entries({ ingredientMode: 'ingredientMode', maxTime: 'maxTime', difficulty: 'difficulty', facetMode: 'facetMode', sortSelect: 'sort', favoritesOnly: 'favoritesOnly' })) $(id).addEventListener('change', () => { state.filters[key] = id === 'favoritesOnly' ? $(id).checked : $(id).value; state.filters = C.normalizeFilters(state.filters); changed(); });
   $('toggleAdvanced').onclick = () => { const expanded = $('advancedFilters').hidden; $('advancedFilters').hidden = !expanded; $('toggleAdvanced').setAttribute('aria-expanded', String(expanded)); };
+  $('mainIngredientSelect').onchange = event => {
+    const ingredient = event.target.value;
+    if (!ingredient) return;
+    state.filters.include = [...new Set([...C.split(state.filters.include), ingredient])].join('、');
+    changed();
+  };
   $('saveFilter').onclick = saveCurrentFilter;
   $('sharePage').onclick = () => { if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) { openDialog('分享页面', '<div class="dialog-body"><p class="small">当前页面运行在本地，其他设备不能直接打开此地址。将项目发布到静态网站后可分享访问链接；现在也可以在本餐中复制菜单文字或在数据管理中导出菜谱。</p></div>', button('close-dialog', '知道了')); } else copy(location.href.split('#')[0], '页面链接已复制'); };
   document.addEventListener('change', event => {

@@ -14,7 +14,7 @@ test('page scripts close before body content and load in dependency order', () =
 
 test('all initial recipes are valid and full backup round-trips', () => {
   const s = setup();
-  assert.equal(s.dishes.length, 18);
+  assert.equal(s.dishes.length, 71);
   s.meal.ids = ['dish-1']; s.meal.locked = ['dish-1']; s.favorites = ['dish-1'];
   s.week['2026-12-04_dinner'] = { ids: ['dish-1'], people: 3 };
   assert.deepEqual(C.normalizeState(JSON.parse(JSON.stringify(s))), s);
@@ -22,14 +22,15 @@ test('all initial recipes are valid and full backup round-trips', () => {
 test('search covers names, ingredients, aliases and multiple words', () => {
   const s = setup();
   assert.ok(filter(s, { query: '西红柿 鸡蛋' }).some(d => d.id === 'dish-1'));
-  assert.ok(filter(s, { query: '鸡肉' }).some(d => d.id === 'dish-11'));
+  assert.ok(filter(s, { query: '鸡肉' }).some(d => d.id === 'dish-50'));
   assert.equal(filter(s, { query: '不存在的食材' }).length, 0);
 });
 test('same facet supports OR/AND, dimensions use AND, categories support multiple', () => {
   const s = setup();
   const any = filter(s, { tastes: ['不辣', '酸甜'], facetMode: 'any' });
   const all = filter(s, { tastes: ['不辣', '酸甜'], facetMode: 'all' });
-  assert.ok(any.length > all.length); assert.deepEqual(all.map(d => d.id), ['dish-1']);
+  assert.ok(any.length > all.length); assert.ok(all.some(d => d.id === 'dish-1'));
+  assert.ok(all.every(d => d.tastes.includes('不辣') && d.tastes.includes('酸甜')));
   const result = filter(s, { categories: ['素菜', '汤羹'], methods: ['蒸'], maxTime: 30 });
   assert.deepEqual(result.map(d => d.id), ['dish-14']);
 });
@@ -115,7 +116,7 @@ test('share encodes Chinese and custom recipes and validates untrusted data', ()
 test('dish merging renames conflicts, skips identical dishes and is atomic on failure', () => {
   const s = setup(), before = JSON.stringify(s);
   const ids = C.mergeDishes(s, [seed[0]]); assert.deepEqual(ids, ['dish-1']); assert.equal(JSON.stringify(s), before);
-  const newIds = C.mergeDishes(s, [{ ...seed[0], name: '不同配方' }]); assert.equal(newIds[0], 'dish-1-copy-1'); assert.equal(s.dishes.length, 19);
+  const newIds = C.mergeDishes(s, [{ ...seed[0], name: '不同配方' }]); assert.equal(newIds[0], 'dish-1-copy-1'); assert.equal(s.dishes.length, seed.length + 1);
   const snapshot = JSON.stringify(s);
   assert.throws(() => C.mergeDishes(s, [{ ...seed[1], name: '有效新菜' }, { name: '无效菜' }]));
   assert.equal(JSON.stringify(s), snapshot);
@@ -141,4 +142,43 @@ test('calendar handles week/year boundaries and rejects impossible dates', () =>
 test('long steps and shopping check keys survive backup restore', () => {
   const s = setup(); const long = '这是完整的长步骤。'.repeat(25); s.dishes[0].steps = [long]; s.shoppingChecked = ['一种很长的食材名称'.repeat(7) + '|g'];
   const restored = C.normalizeState(s); assert.equal(restored.dishes[0].steps[0], long); assert.deepEqual(restored.shoppingChecked, s.shoppingChecked);
+});
+
+test('rice is a standalone staple, contributes nutrition and never enters shopping totals', () => {
+  const s = setup(), rice = s.dishes.find(d => d.name === '米饭');
+  assert.equal(rice.category, '主食'); assert.equal(rice.shoppingExcluded, true);
+  assert.ok(filter(s, { query: '米饭', categories: ['主食'] }).some(d => d.id === rice.id));
+  assert.deepEqual(C.aggregate([{ dish: rice, people: 4 }]).shopping, []);
+  const base = C.aggregate([{ dish: s.dishes[0], people: 4 }]);
+  const combined = C.aggregate([{ dish: s.dishes[0], people: 4 }, { dish: rice, people: 4 }]);
+  assert.deepEqual(combined.shopping, base.shopping);
+  assert.equal(combined.nutrition.calories, base.nutrition.calories + rice.nutrition.calories * 4);
+  const weekly = C.aggregate([{ dish: rice, people: 2 }, { dish: rice, people: 3 }]);
+  assert.deepEqual(weekly.shopping, []); assert.equal(weekly.nutrition.calories, rice.nutrition.calories * 5);
+});
+test('rice exclusion survives editing normalization, backup and shared meal links', () => {
+  const s = setup(), rice = s.dishes.find(d => d.name === '米饭');
+  assert.equal(C.normalizeDish({ ...rice, note: '我的备注' }).shoppingExcluded, true);
+  assert.equal(C.normalizeState(JSON.parse(JSON.stringify(s))).dishes.find(d => d.id === rice.id).shoppingExcluded, true);
+  assert.equal(C.decodeShare(C.encodeShare({ v: 1, people: 2, dishes: [rice] })).dishes[0].shoppingExcluded, true);
+  assert.equal(C.normalizeDish({ ...seed[0], shoppingExcluded: 'false' }).shoppingExcluded, false);
+});
+test('catalog update adds rice once without losing local edits, selections or deleted recipes', () => {
+  const legacy = setup(); delete legacy.catalogVersion;
+  legacy.dishes = legacy.dishes.filter(d => !['dish-2', 'dish-19'].includes(d.id));
+  legacy.dishes[0].note = '保留我的配方'; legacy.favorites = ['dish-1']; legacy.meal.ids = ['dish-1'];
+  const s = C.normalizeState(JSON.parse(JSON.stringify(legacy)));
+  C.applyCatalogUpdates(s, seed);
+  assert.equal(s.dishes.filter(d => d.name === '米饭').length, 1);
+  assert.equal(s.dishes[0].note, '保留我的配方'); assert.deepEqual(s.favorites, ['dish-1']); assert.deepEqual(s.meal.ids, ['dish-1']);
+  assert.ok(!s.dishes.some(d => d.id === 'dish-2'));
+  C.removeDish(s, 'dish-19'); C.applyCatalogUpdates(s, seed);
+  assert.ok(!s.dishes.some(d => d.id === 'dish-19'));
+});
+test('catalog update preserves an existing custom rice recipe and handles a full catalog safely', () => {
+  const s = setup(); s.catalogVersion = 1;
+  const rice = s.dishes.find(d => d.name === '米饭'); rice.note = '我的蒸饭做法'; rice.shoppingExcluded = false;
+  C.applyCatalogUpdates(s, seed); assert.equal(s.dishes.length, seed.length); assert.equal(rice.note, '我的蒸饭做法'); assert.equal(rice.shoppingExcluded, true);
+  const full = setup(); full.catalogVersion = 1; full.dishes = Array.from({ length: 500 }, (_, n) => C.normalizeDish({ ...seed[0], id: 'custom-' + n }));
+  C.applyCatalogUpdates(full, seed); assert.equal(full.dishes.length, 500); assert.equal(full.catalogVersion, 1);
 });

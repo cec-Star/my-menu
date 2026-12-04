@@ -46,7 +46,7 @@
     if (raw.image && !safeImage(raw.image)) throw new Error(`${name}：图片仅支持 HTTP(S) 链接或 PNG/JPEG/WebP 图片`);
     return { id, name, category: raw.category, emoji: text(raw.emoji, 12) || '🍽️', note: text(raw.note),
       image: safeImage(raw.image), servings: people(raw.servings), prepMinutes: Number(raw.prepMinutes), cookMinutes: Number(raw.cookMinutes),
-      difficulty: ['简单', '适中', '进阶'].includes(raw.difficulty) ? raw.difficulty : '简单', cost: num(raw.cost),
+      difficulty: ['简单', '适中', '进阶'].includes(raw.difficulty) ? raw.difficulty : '简单', cost: num(raw.cost), shoppingExcluded: raw.shoppingExcluded === true,
       ingredients, steps: Array.isArray(raw.steps) ? raw.steps.slice(0, 60).map(s => text(s, 2000)).filter(Boolean) : [], tastes: list(raw.tastes), methods: list(raw.methods), scenes: list(raw.scenes),
       tags: list(raw.tags), tools: list(raw.tools), allergens: list(raw.allergens), substitutions: text(raw.substitutions),
       nutrition, nutritionSource: text(raw.nutritionSource, 500), createdAt: num(raw.createdAt, Date.now(), 9e15) };
@@ -94,7 +94,47 @@
   function addDays(value, days) { const d = new Date(`${value}T12:00:00`); d.setDate(d.getDate() + days); return dateKey(d); }
   function monday(value = dateKey()) { const d = new Date(`${value}T12:00:00`); return addDays(value, -((d.getDay() + 6) % 7)); }
   const slotValid = key => /^\d{4}-\d{2}-\d{2}_(breakfast|lunch|dinner)$/.test(key) && validDate(key.slice(0, 10));
-  function defaultState(seed) { return { version: VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2 }, week: {}, history: [], savedFilters: [], drawn: [], draw: { rule: 'free', count: 2, avoidRound: true, avoidDays: 3 }, shoppingChecked: [], weekShoppingChecked: [] }; }
+  const CATALOG_VERSION = 5;
+  function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2 }, week: {}, history: [], savedFilters: [], drawn: [], draw: { rule: 'free', count: 2, avoidRound: true, avoidDays: 3 }, shoppingChecked: [], weekShoppingChecked: [] }; }
+  function applyCatalogUpdates(state, seed) {
+    let version = num(state.catalogVersion, 1) || 1;
+    if (version >= CATALOG_VERSION) return state;
+    function addBatch(first, last, nextVersion) {
+      const names = new Set(state.dishes.map(d => d.name));
+      const additions = seed.filter(d => /^dish-\d+$/.test(d.id) && Number(d.id.slice(5)) >= first && Number(d.id.slice(5)) <= last && !names.has(d.name));
+      if (state.dishes.length + additions.length > 500) return false;
+      mergeDishes(state, additions);
+      state.catalogVersion = version = nextVersion;
+      return true;
+    }
+    if (version < 3) {
+      // 仅在第三版更新时清理六道旧菜；后续更新不重复执行旧版删除。
+      const removedIds = new Set(['dish-4', 'dish-6', 'dish-7', 'dish-8', 'dish-11', 'dish-12']);
+      const removedNames = new Set(['麻辣香锅', '冬阴功汤面', '冬阴功面汤', '菌菇鸡汤', '培根芦笋意面', '轻食鸡胸肉沙拉', '日式照烧饭']);
+      const toRemove = state.dishes.filter(d => removedIds.has(d.id) || removedNames.has(d.name));
+      for (const dish of toRemove) removeDish(state, dish.id);
+      if (toRemove.length) { state.shoppingChecked = []; state.weekShoppingChecked = []; }
+      for (const dish of state.dishes) if (dish.name === '大葱炒牛肉') {
+        dish.name = '葱爆牛肉';
+        dish.tags = [...new Set([...dish.tags, '大葱炒牛肉'])];
+      }
+      if (version < 2) {
+        const rice = seed.find(d => d.id === 'dish-19');
+        const existing = rice && state.dishes.find(d => d.name === rice.name);
+        if (existing) existing.shoppingExcluded = true;
+        else if (rice) {
+          if (state.dishes.length >= 500) return state;
+          mergeDishes(state, [rice]);
+        }
+        state.catalogVersion = version = 2;
+      }
+      if (!addBatch(20, 57, 3)) return state;
+    }
+    // 第四版只补本批十八道菜；保留同名自定义配方和之前主动删除的菜。
+    if (version < 4 && !addBatch(58, 75, 4)) return state;
+    if (version < 5 && !addBatch(76, 77, 5)) return state;
+    return state;
+  }
   function normalizeState(raw) {
     if (!raw || raw.version !== VERSION || !Array.isArray(raw.dishes) || raw.dishes.length > 500) throw new Error('需要版本为 1、含 dishes 数组的菜单备份（最多 500 道菜）');
     const dishes = raw.dishes.map(normalizeDish);
@@ -102,6 +142,7 @@
     const ids = new Set(dishes.map(d => d.id));
     const refs = v => list(v, 500).filter(id => ids.has(id));
     const state = defaultState(dishes);
+    state.catalogVersion = num(raw.catalogVersion, 1);
     state.filters = normalizeFilters(raw.filters);
     state.favorites = refs(raw.favorites);
     state.meal = { ids: refs(raw.meal?.ids), people: people(raw.meal?.people), locked: refs(raw.meal?.locked).filter(id => raw.meal?.ids?.includes(id)) };
@@ -124,6 +165,7 @@
       const factor = people(p) / dish.servings;
       for (const k of NUTRIENTS) { if (dish.nutrition[k] === null) missing[k]++; else totals[k] += dish.nutrition[k] * people(p); }
       if (dish.cost === null) missingCost++; else cost += dish.cost * factor;
+      if (dish.shoppingExcluded) continue;
       for (const ingredient of dish.ingredients) {
         let { name, amount, unit, role } = ingredient;
         if (unit === 'kg' || unit === '千克' || unit === '公斤') { unit = 'g'; amount = amount === null ? null : amount * 1000; }
@@ -204,5 +246,5 @@
     state.dishes = target;
     return resultIds;
   }
-  return { VERSION, TYPES, NUTRIENTS, FACETS, RULES, clone, text, list, num, people, split, round, safeImage, normalizeDish, defaultFilters, normalizeFilters, matches, filterDishes, defaultState, normalizeState, aggregate, shuffle, drawMeal, dateKey, validDate, addDays, monday, removeDish, encodeShare, decodeShare, mergeDishes };
+  return { VERSION, TYPES, NUTRIENTS, FACETS, RULES, clone, text, list, num, people, split, round, safeImage, normalizeDish, defaultFilters, normalizeFilters, matches, filterDishes, defaultState, normalizeState, applyCatalogUpdates, aggregate, shuffle, drawMeal, dateKey, validDate, addDays, monday, removeDish, encodeShare, decodeShare, mergeDishes };
 });
