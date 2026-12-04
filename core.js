@@ -94,8 +94,19 @@
   function addDays(value, days) { const d = new Date(`${value}T12:00:00`); d.setDate(d.getDate() + days); return dateKey(d); }
   function monday(value = dateKey()) { const d = new Date(`${value}T12:00:00`); return addDays(value, -((d.getDay() + 6) % 7)); }
   const slotValid = key => /^\d{4}-\d{2}-\d{2}_(breakfast|lunch|dinner)$/.test(key) && validDate(key.slice(0, 10));
+  function normalizeCustomCounts(raw = {}) {
+    const defaults = { '荤菜': 1, '素菜': 1, '汤羹': 0, '主食': 0, '凉菜': 0 };
+    return Object.fromEntries(TYPES.map(type => {
+      const value = raw?.[type];
+      const n = value == null || typeof value === 'boolean' ? NaN : Number(value);
+      return [type, Number.isFinite(n) ? Math.min(12, Math.max(0, Math.floor(n))) : defaults[type]];
+    }));
+  }
+  function normalizeDrawSettings(raw = {}) {
+    return { rule: ['free', 'pair', 'trio', 'full', 'custom'].includes(raw.rule) ? raw.rule : 'free', count: Math.min(12, people(raw.count)), customCounts: normalizeCustomCounts(raw.customCounts), avoidRound: raw.avoidRound !== false, avoidDays: [0, 3, 7, 14].includes(Number(raw.avoidDays)) ? Number(raw.avoidDays) : 3 };
+  }
   const CATALOG_VERSION = 7;
-  function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2 }, week: {}, history: [], savedFilters: [], drawn: [], draw: { rule: 'free', count: 2, avoidRound: true, avoidDays: 3 }, shoppingChecked: [], weekShoppingChecked: [] }; }
+  function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2 }, week: {}, history: [], savedFilters: [], drawn: [], draw: normalizeDrawSettings(), shoppingChecked: [], weekShoppingChecked: [] }; }
   function applyCatalogUpdates(state, seed) {
     let version = num(state.catalogVersion, 1) || 1;
     if (version >= CATALOG_VERSION) return state;
@@ -153,7 +164,7 @@
     if (Array.isArray(raw.history)) state.history = raw.history.slice(0, 1000).filter(h => h && validDate(h.date)).map((h, index) => ({ id: /^[\w-]+$/.test(h.id) ? String(h.id).slice(0, 80) : `record-${index}`, date: h.date, title: text(h.title, 80) || '好好吃的一餐', people: people(h.people), note: text(h.note), dishes: Array.isArray(h.dishes) ? h.dishes.slice(0, 100).map(normalizeDish) : [] })).filter(h => h.dishes.length);
     if (Array.isArray(raw.savedFilters)) state.savedFilters = raw.savedFilters.slice(0, 30).filter(f => f && text(f.name)).map((f, index) => ({ id: `filter-${index}`, name: text(f.name, 40), filters: normalizeFilters(f.filters) }));
     state.drawn = refs(raw.drawn);
-    state.draw = { rule: ['free', 'pair', 'trio', 'full'].includes(raw.draw?.rule) ? raw.draw.rule : 'free', count: Math.min(12, people(raw.draw?.count)), avoidRound: raw.draw?.avoidRound !== false, avoidDays: [0, 3, 7, 14].includes(Number(raw.draw?.avoidDays)) ? Number(raw.draw.avoidDays) : 3 };
+    state.draw = normalizeDrawSettings(raw.draw || {});
     state.shoppingChecked = Array.isArray(raw.shoppingChecked) ? raw.shoppingChecked.slice(0, 2000).map(x => text(x, 150)).filter(Boolean) : [];
     state.weekShoppingChecked = Array.isArray(raw.weekShoppingChecked) ? raw.weekShoppingChecked.slice(0, 2000).map(x => text(x, 170)).filter(Boolean) : [];
     return state;
@@ -191,8 +202,10 @@
     const pool = filterDishes(state.dishes, state.filters, state.favorites, state.reviews);
     const locked = state.meal.locked.filter(id => state.meal.ids.includes(id)).map(id => state.dishes.find(d => d.id === id)).filter(Boolean);
     if (locked.some(d => !pool.some(p => p.id === d.id))) throw new Error('锁定菜品不符合当前筛选，请调整条件或先解锁。');
-    const template = RULES[state.draw.rule];
+    const customCounts = normalizeCustomCounts(state.draw.customCounts);
+    const template = state.draw.rule === 'custom' ? TYPES.flatMap(type => Array(customCounts[type]).fill(type)) : RULES[state.draw.rule];
     const count = template ? template.length : state.draw.count;
+    if (!Number.isInteger(count) || count < 1 || count > 12) throw new Error('搭配总数需为 1 至 12 道，请调整菜品数量。');
     if (locked.length > count) throw new Error('锁定的菜品超过抽选数量，请增加数量或先解锁。');
     const slots = template ? [...template] : Array(count).fill(null);
     for (const d of locked) { const at = template ? slots.indexOf(d.category) : 0; if (at < 0) throw new Error('锁定菜品与搭配规则冲突，请调整规则或解锁。'); slots.splice(at, 1); }
@@ -202,6 +215,11 @@
       for (const h of state.history) if (h.date >= cutoff && h.date <= today) for (const d of h.dishes) recent.add(d.id);
     }
     const usable = pool.filter(d => !locked.some(x => x.id === d.id) && !recent.has(d.id));
+    if (state.draw.rule === 'custom') for (const type of TYPES) {
+      const needed = slots.filter(slot => slot === type).length;
+      const available = usable.filter(d => d.category === type).length;
+      if (available < needed) throw new Error(`当前条件下${type}不足：还需 ${needed} 道，可选 ${available} 道。请调整筛选、避重复设置或搭配数量。`);
+    }
     function pick(avoidDrawn) {
       const available = shuffle(usable.filter(d => !avoidDrawn || !state.drawn.includes(d.id)), random);
       const chosen = [...locked];
@@ -248,5 +266,5 @@
     state.dishes = target;
     return resultIds;
   }
-  return { VERSION, TYPES, NUTRIENTS, FACETS, RULES, clone, text, list, num, people, split, round, safeImage, normalizeDish, defaultFilters, normalizeFilters, matches, filterDishes, defaultState, normalizeState, applyCatalogUpdates, aggregate, shuffle, drawMeal, dateKey, validDate, addDays, monday, removeDish, encodeShare, decodeShare, mergeDishes };
+  return { VERSION, TYPES, NUTRIENTS, FACETS, RULES, clone, text, list, num, people, split, round, safeImage, normalizeDish, defaultFilters, normalizeFilters, normalizeCustomCounts, normalizeDrawSettings, matches, filterDishes, defaultState, normalizeState, applyCatalogUpdates, aggregate, shuffle, drawMeal, dateKey, validDate, addDays, monday, removeDish, encodeShare, decodeShare, mergeDishes };
 });

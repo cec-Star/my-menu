@@ -92,13 +92,44 @@
       return `<div class="meal-item ${locked ? 'locked' : ''}"><span aria-hidden="true">${e(d.emoji)}</span><div class="meal-item-info"><button class="text-button" data-action="detail" ${idAttr(d.id)}><strong>${e(d.name)}</strong></button><small>${e(d.category)} · ${state.meal.people} 人份${locked ? ' · 已锁定' : ''}</small></div>${icon('lock', locked ? '▣' : '◇', `${idAttr(d.id)} aria-label="${locked ? '解锁' : '锁定'}${e(d.name)}" aria-pressed="${locked}"`, locked)}${!compact ? icon('swap', '↻', `${idAttr(d.id)} aria-label="替换${e(d.name)}" ${locked ? 'disabled' : ''}`) : ''}${icon('pick', '×', `${idAttr(d.id)} aria-label="移除${e(d.name)}"`)}</div>`;
     }).join('')}</div>`;
   }
+  function customDrawStatus() {
+    const counts = C.normalizeCustomCounts(state.draw.customCounts);
+    const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+    const error = state.draw.rule !== 'custom' ? '' : total < 1 ? '请至少选择 1 道菜' : total > 12 ? '每餐最多 12 道，请减少数量' : '';
+    const summary = `共 ${total} 道` + (total ? ` · ${C.TYPES.filter(type => counts[type]).map(type => `${counts[type]} 道${type}`).join('、')}` : '');
+    return { counts, total, error, summary };
+  }
+  function updateCustomDrawUI() {
+    const status = customDrawStatus();
+    document.querySelectorAll('.custom-draw-total').forEach(el => { el.textContent = status.error || status.summary; el.classList.toggle('invalid', !!status.error); });
+    document.querySelectorAll('[data-action="draw"]').forEach(el => { el.disabled = drawing || !!status.error; });
+  }
+  function setCustomDrawCount(target, commit = false) {
+    const category = target.dataset.category;
+    if (!C.TYPES.includes(category) || drawing) return;
+    state.draw.customCounts = C.normalizeCustomCounts({ ...state.draw.customCounts, [category]: target.value });
+    const count = state.draw.customCounts[category];
+    if (commit || (target.value !== '' && Number(target.value) !== count)) target.value = count;
+    document.querySelectorAll('[data-setting="draw-custom"]').forEach(el => { if (el !== target && el.dataset.category === category) el.value = count; });
+    updateCustomDrawUI();
+    if (commit) save(); else queueSave();
+  }
   function drawPanel() {
-    const d = state.draw;
-    return `<div class="lottery-panel"><h4>🎲 给这一餐一点灵感</h4><div class="draw-options"><label class="draw-rule">搭配<select data-setting="draw-rule"><option value="free" ${d.rule === 'free' ? 'selected' : ''}>自由抽选</option><option value="pair" ${d.rule === 'pair' ? 'selected' : ''}>一荤一素</option><option value="trio" ${d.rule === 'trio' ? 'selected' : ''}>两菜一汤</option><option value="full" ${d.rule === 'full' ? 'selected' : ''}>荤素汤＋主食</option></select></label>${d.rule === 'free' ? `<label>共 <input data-setting="draw-count" type="number" min="1" max="12" step="1" value="${d.count}" aria-label="抽选菜品总数"> 道</label>` : ''}<label><input type="checkbox" data-setting="draw-round" ${d.avoidRound ? 'checked' : ''}>本轮不重复</label><label>避开最近<select data-setting="draw-days">${[0, 3, 7, 14].map(n => `<option value="${n}" ${d.avoidDays === n ? 'selected' : ''}>${n ? n + ' 天吃过' : '不限制'}</option>`).join('')}</select></label></div>${button('draw', drawing ? '正在搭配…' : '随机搭配一餐 ↻', drawing ? 'disabled' : '', 'orange')}<p class="nutrition-note spaced">遵循当前检索；锁定菜品会保留。抽选总数包含锁定菜品，替换其他未锁定菜品。</p></div>`;
+    const d = state.draw, status = customDrawStatus();
+    const customControls = d.rule === 'custom' ? `
+      <div class="custom-draw-grid" role="group" aria-label="自定义各类菜品数量">${C.TYPES.map(type => `<label>${type}<input data-setting="draw-custom" data-category="${type}" type="number" min="0" max="12" step="1" value="${status.counts[type]}" aria-label="${type}数量"></label>`).join('')}</div>
+      <p class="custom-draw-total ${status.error ? 'invalid' : ''}" aria-live="polite">${e(status.error || status.summary)}</p>
+      <p class="nutrition-note custom-draw-help">每类可设为 0，总数为 1–12 道；凉菜单独计数。</p>` : '';
+    return `<div class="lottery-panel"><h4>🎲 给这一餐一点灵感</h4><div class="draw-options">
+      <label class="draw-rule">搭配<select data-setting="draw-rule" aria-label="搭配规则"><option value="free" ${d.rule === 'free' ? 'selected' : ''}>自由抽选</option><option value="pair" ${d.rule === 'pair' ? 'selected' : ''}>一荤一素</option><option value="trio" ${d.rule === 'trio' ? 'selected' : ''}>两菜一汤</option><option value="full" ${d.rule === 'full' ? 'selected' : ''}>荤素汤＋主食</option><option value="custom" ${d.rule === 'custom' ? 'selected' : ''}>自定义搭配（几荤几素）</option></select></label>
+      ${customControls}${d.rule === 'free' ? `<label>共 <input data-setting="draw-count" type="number" min="1" max="12" step="1" value="${d.count}" aria-label="抽选菜品总数"> 道</label>` : ''}
+      <label><input type="checkbox" data-setting="draw-round" ${d.avoidRound ? 'checked' : ''}>本轮不重复</label><label>避开最近<select data-setting="draw-days">${[0, 3, 7, 14].map(n => `<option value="${n}" ${d.avoidDays === n ? 'selected' : ''}>${n ? n + ' 天吃过' : '不限制'}</option>`).join('')}</select></label>
+      </div>${button('draw', drawing ? '正在搭配…' : '随机搭配一餐 ↻', drawing || status.error ? 'disabled' : '', 'orange')}
+      <p class="nutrition-note spaced">遵循当前检索与避重复设置。锁定菜品会保留并计入对应类别数量，其他未锁定菜品会重新搭配。</p></div>`;
   }
   function renderAside() {
     const total = getMealTotal();
-    $('mealAside').innerHTML = `<div class="panel"><div class="aside-heading"><h3>🍽 本餐搭配</h3><span>${state.meal.ids.length} 道菜</span></div><p class="aside-subtitle">把喜欢的味道，放在同一张餐桌上。</p>${mealList(true)}<div class="meal-info-line"><label for="asidePeople">用餐人数</label><input id="asidePeople" data-setting="people" type="number" min="1" max="50" step="1" value="${state.meal.people}"></div>${nutritionGrid(total.nutrition, total.missing, state.meal.people)}<p class="nutrition-note">以上为每人合计 · 估算</p><div class="aside-actions">${button('view-meal', '查看搭配与采购清单 →', '', 'primary')}${button('draw', '🎲 随机搭配', drawing ? 'disabled' : '', 'mobile-draw')}</div>${drawPanel()}</div>`;
+    $('mealAside').innerHTML = `<div class="panel"><div class="aside-heading"><h3>🍽 本餐搭配</h3><span>${state.meal.ids.length} 道菜</span></div><p class="aside-subtitle">把喜欢的味道，放在同一张餐桌上。</p>${mealList(true)}<div class="meal-info-line"><label for="asidePeople">用餐人数</label><input id="asidePeople" data-setting="people" type="number" min="1" max="50" step="1" value="${state.meal.people}"></div>${nutritionGrid(total.nutrition, total.missing, state.meal.people)}<p class="nutrition-note">以上为每人合计 · 估算</p><div class="aside-actions">${button('view-meal', '查看搭配与采购清单 →', '', 'primary')}${button('draw', '🎲 随机搭配', drawing || customDrawStatus().error ? 'disabled' : '', 'mobile-draw')}</div>${drawPanel()}</div>`;
   }
   function shoppingMarkup(total, checked, prefix = '') {
     if (!total.shopping.length) return '<p class="muted small">暂无需要采购的食材。米饭不计入采购清单。</p>';
@@ -354,6 +385,7 @@
     } catch (error) { console.error(error); toast(error.message || '操作没有完成，请重试'); }
   });
   const inputMap = { searchInput: 'query', includeInput: 'include', excludeInput: 'exclude', maxCalories: 'maxCalories', minProtein: 'minProtein' };
+  document.addEventListener('input', event => { if (event.target.dataset.setting === 'draw-custom') setCustomDrawCount(event.target); });
   for (const [id, key] of Object.entries(inputMap)) $(id).addEventListener('input', () => {
     state.filters[key] = ['maxCalories', 'minProtein'].includes(key) ? C.num($(id).value) ?? '' : $(id).value;
     clearTimeout(searchTimer); searchTimer = setTimeout(() => { renderCatalog(); queueSave(); }, 100);
@@ -375,6 +407,7 @@
       state[key] = target.checked ? [...new Set([...state[key], target.dataset.key])] : state[key].filter(x => x !== target.dataset.key); save(); target.closest('.shopping-row').classList.toggle('checked', target.checked); return;
     }
     if (!target.dataset.setting || drawing) return;
+    if (target.dataset.setting === 'draw-custom') { setCustomDrawCount(target, true); return; }
     switch (target.dataset.setting) {
       case 'people': state.meal.people = C.people(target.value); state.shoppingChecked = []; break;
       case 'draw-rule': state.draw.rule = target.value; break;
