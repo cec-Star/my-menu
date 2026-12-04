@@ -14,7 +14,7 @@ test('page scripts close before body content and load in dependency order', () =
 
 test('all initial recipes are valid and full backup round-trips', () => {
   const s = setup();
-  assert.equal(s.dishes.length, 80);
+  assert.equal(s.dishes.length, 85);
   s.meal.ids = ['dish-1']; s.meal.locked = ['dish-1']; s.favorites = ['dish-1'];
   s.week['2026-12-04_dinner'] = { ids: ['dish-1'], people: 3 };
   assert.deepEqual(C.normalizeState(JSON.parse(JSON.stringify(s))), s);
