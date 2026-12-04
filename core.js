@@ -94,7 +94,7 @@
   function addDays(value, days) { const d = new Date(`${value}T12:00:00`); d.setDate(d.getDate() + days); return dateKey(d); }
   function monday(value = dateKey()) { const d = new Date(`${value}T12:00:00`); return addDays(value, -((d.getDay() + 6) % 7)); }
   const slotValid = key => /^\d{4}-\d{2}-\d{2}_(breakfast|lunch|dinner)$/.test(key) && validDate(key.slice(0, 10));
-  const CATALOG_VERSION = 5;
+  const CATALOG_VERSION = 6;
   function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2 }, week: {}, history: [], savedFilters: [], drawn: [], draw: { rule: 'free', count: 2, avoidRound: true, avoidDays: 3 }, shoppingChecked: [], weekShoppingChecked: [] }; }
   function applyCatalogUpdates(state, seed) {
     let version = num(state.catalogVersion, 1) || 1;
@@ -133,6 +133,7 @@
     // 第四版只补本批十八道菜；保留同名自定义配方和之前主动删除的菜。
     if (version < 4 && !addBatch(58, 75, 4)) return state;
     if (version < 5 && !addBatch(76, 77, 5)) return state;
+    if (version < 6 && !addBatch(78, 86, 6)) return state;
     return state;
   }
   function normalizeState(raw) {
