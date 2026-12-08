@@ -7,6 +7,7 @@ requested.push(...'鱼香肉丝、木耳炒腐竹、拍黄瓜、麻婆豆腐、�
 requested.push('蒜苔炒鱿鱼', '蒜苔炒肉');
 requested.push(...'凉拌藕丝、海带排骨汤、豆芽汤、芦笋炒虾仁、柠檬凤爪、肉末蒸蛋、红烧鲫鱼、秋葵炒蛋、白灼秋葵'.split('、'));
 requested.push(...'杏鲍菇炒肉丝、炒花蛤、菠菜豆腐汤、香煎带鱼、豆角炒肉'.split('、'));
+requested.push('梅干菜鸡爪', '炒嫩南瓜丝');
 const removed = new Map([['dish-4', '麻辣香锅'], ['dish-6', '冬阴功汤面'], ['dish-7', '菌菇鸡汤'], ['dish-8', '培根芦笋意面'], ['dish-11', '轻食鸡胸肉沙拉'], ['dish-12', '日式照烧饭']]);
 function oldState(version = 2) {
   const s = C.defaultState(seed.filter(d => Number(d.id.slice(5)) <= 19));
@@ -17,7 +18,7 @@ function oldState(version = 2) {
 
 test('catalog contains every requested dish once, uses final name and excludes the six removed dishes', () => {
   const s = C.defaultState(seed);
-  assert.equal(s.dishes.length, 85); assert.equal(new Set(s.dishes.map(d => d.id)).size, 85);
+  assert.equal(s.dishes.length, 87); assert.equal(new Set(s.dishes.map(d => d.id)).size, 87);
   for (const name of requested) assert.equal(s.dishes.filter(d => d.name === name).length, 1, name);
   for (const [id, name] of removed) assert.ok(!s.dishes.some(d => d.id === id || d.name === name), name);
   assert.ok(!s.dishes.some(d => d.name === '大葱炒牛肉'));
@@ -47,7 +48,7 @@ test('upgrading an old catalog adds the batch, cleans deleted references and kee
   s.shoppingChecked = ['旧食材|g']; s.weekShoppingChecked = ['2026-11-30|旧食材|g'];
   s.dishes[0].note = '保留我的番茄炒蛋配方';
   C.applyCatalogUpdates(s, seed);
-  assert.equal(s.catalogVersion, 7); assert.equal(s.dishes.length, 85);
+  assert.equal(s.catalogVersion, 8); assert.equal(s.dishes.length, 87);
   assert.deepEqual(s.meal.ids, ['dish-1']); assert.deepEqual(s.meal.locked, []); assert.equal(s.meal.people, 3);
   assert.deepEqual(s.favorites, ['dish-2']); assert.deepEqual(s.drawn, ['dish-1']);
   assert.deepEqual(s.week['2026-12-04_dinner'], { ids: ['dish-1'], people: 3 });
@@ -80,7 +81,7 @@ test('catalog update keeps custom same-name recipes, renames beef and avoids res
 test('oldest catalogs apply rice and family recipe updates in one pass', () => {
   const s = oldState(1); C.removeDish(s, 'dish-19');
   C.applyCatalogUpdates(s, seed);
-  assert.equal(s.catalogVersion, 7); assert.equal(s.dishes.length, 85);
+  assert.equal(s.catalogVersion, 8); assert.equal(s.dishes.length, 87);
   assert.equal(s.dishes.find(d => d.name === '米饭').shoppingExcluded, true);
   const snapshot = JSON.stringify(s); C.applyCatalogUpdates(s, seed); assert.equal(JSON.stringify(s), snapshot);
 });
@@ -119,7 +120,7 @@ test('fourth catalog update preserves prior deletions, custom recipes and curren
   s.shoppingChecked = ['猪肉|g'];
   const before = C.clone({ meal: s.meal, favorites: s.favorites, reviews: s.reviews, week: s.week, shoppingChecked: s.shoppingChecked });
   C.applyCatalogUpdates(s, seed);
-  assert.equal(s.catalogVersion, 7);
+  assert.equal(s.catalogVersion, 8);
   assert.ok(!s.dishes.some(d => d.id === 'dish-20'));
   assert.ok(s.dishes.some(d => d.id === restored.id));
   assert.equal(s.dishes.filter(d => d.name === '鱼香肉丝').length, 1);
@@ -168,7 +169,7 @@ test('fifth catalog update adds the two garlic-scape dishes without replacing pe
   const before = C.clone({ meal: s.meal, favorites: s.favorites, reviews: s.reviews, week: s.week });
   const count = s.dishes.length;
   C.applyCatalogUpdates(s, seed);
-  assert.equal(s.catalogVersion, 7); assert.equal(s.dishes.length, count + 15);
+  assert.equal(s.catalogVersion, 8); assert.equal(s.dishes.length, count + 17);
   assert.equal(s.dishes.filter(d => d.name === '蒜苔炒肉').length, 1);
   assert.equal(s.dishes.find(d => d.id === custom.id).note, custom.note);
   assert.ok(!s.dishes.some(d => ['dish-19', 'dish-58'].includes(d.id)));
@@ -202,7 +203,7 @@ test('sixth catalog update adds only the new batch and retains personal recipes 
   const before = C.clone({ meal: s.meal, favorites: s.favorites, reviews: s.reviews, week: s.week });
   const count = s.dishes.length;
   C.applyCatalogUpdates(s, seed);
-  assert.equal(s.catalogVersion, 7); assert.equal(s.dishes.length, count + 13);
+  assert.equal(s.catalogVersion, 8); assert.equal(s.dishes.length, count + 15);
   assert.equal(s.dishes.filter(d => d.name === '凉拌藕丝').length, 1);
   assert.equal(s.dishes.find(d => d.id === custom.id).note, custom.note);
   assert.ok(!s.dishes.some(d => ['dish-76', 'dish-71'].includes(d.id)));
@@ -238,7 +239,7 @@ test('seventh catalog update preserves custom recipes and prior deletions while 
   const before = C.clone({ meal: s.meal, favorites: s.favorites, reviews: s.reviews, week: s.week });
   const count = s.dishes.length;
   C.applyCatalogUpdates(s, seed);
-  assert.equal(s.catalogVersion, 7); assert.equal(s.dishes.length, count + 4);
+  assert.equal(s.catalogVersion, 8); assert.equal(s.dishes.length, count + 6);
   assert.equal(s.dishes.filter(d => d.name === '炒花蛤').length, 1);
   assert.equal(s.dishes.find(d => d.id === custom.id).note, custom.note);
   assert.ok(!s.dishes.some(d => ['dish-19', 'dish-81'].includes(d.id)));
@@ -259,4 +260,50 @@ test('new dishes support ingredient and allergen filters and share the same shop
   assert.ok(!C.filterDishes(s.dishes, { exclude: '贝类' }).some(d => d.name === '炒花蛤'));
   assert.ok(C.filterDishes(s.dishes, { categories: ['汤羹'], include: '菠菜' }).some(d => d.name === '菠菜豆腐汤'));
   assert.ok(C.filterDishes(s.dishes, { include: '杏鲍菇' }).some(d => d.name === '杏鲍菇炒肉丝'));
+});
+
+test('eighth update preserves custom recipes, portion settings and earlier deletions', () => {
+  const s = C.defaultState(seed.filter(d => Number(d.id.slice(5)) <= 91));
+  s.catalogVersion = 7; C.removeDish(s, 'dish-19'); C.removeDish(s, 'dish-90');
+  const custom = C.normalizeDish({ ...seed[0], id: 'my-feet', name: '梅干菜鸡爪', note: '我的少盐做法' });
+  s.dishes.push(custom);
+  s.meal = { ids: [custom.id], people: 3, locked: [custom.id], portions: { [custom.id]: { mode: 'manual', scale: .5, locked: true } } };
+  s.week['2026-12-08_dinner'] = C.clone(s.meal); s.favorites = [custom.id];
+  s.reviews[custom.id] = { rating: 5, note: '少放酱油' };
+  const before = C.clone({ meal: s.meal, week: s.week, favorites: s.favorites, reviews: s.reviews });
+  C.applyCatalogUpdates(s, seed);
+  assert.equal(s.catalogVersion, 8);
+  assert.equal(s.dishes.filter(d => d.name === '梅干菜鸡爪').length, 1);
+  assert.equal(s.dishes.find(d => d.name === '梅干菜鸡爪').note, custom.note);
+  assert.ok(s.dishes.some(d => d.name === '炒嫩南瓜丝'));
+  assert.ok(!s.dishes.some(d => ['dish-19', 'dish-90'].includes(d.id)));
+  for (const key of Object.keys(before)) assert.deepEqual(s[key], before[key]);
+  const snapshot = JSON.stringify(s); C.applyCatalogUpdates(s, seed); assert.equal(JSON.stringify(s), snapshot);
+  C.removeDish(s, 'dish-93'); C.applyCatalogUpdates(s, seed); assert.ok(!s.dishes.some(d => d.name === '炒嫩南瓜丝'));
+});
+test('eighth update defers at capacity and handles new ID conflicts without overwriting recipes', () => {
+  const s = C.defaultState(Array.from({ length: 499 }, (_, n) => ({ ...seed[0], id: 'custom-' + n })));
+  s.catalogVersion = 7; const snapshot = JSON.stringify(s);
+  C.applyCatalogUpdates(s, seed); assert.equal(JSON.stringify(s), snapshot);
+  s.dishes.pop(); s.dishes[0].id = 'dish-92';
+  C.applyCatalogUpdates(s, seed);
+  assert.equal(s.catalogVersion, 8); assert.equal(s.dishes.length, 500);
+  assert.equal(s.dishes.find(d => d.id === 'dish-92').name, seed[0].name);
+  assert.equal(s.dishes.find(d => d.name === '梅干菜鸡爪').id, 'dish-92-copy-1');
+});
+test('new chicken feet and tender pumpkin support searches, exclusions and actual-production shopping', () => {
+  const s = C.defaultState(seed), feet = s.dishes.find(d => d.name === '梅干菜鸡爪'), pumpkin = s.dishes.find(d => d.name === '炒嫩南瓜丝');
+  assert.equal(feet.category, '荤菜'); assert.equal(pumpkin.category, '素菜');
+  assert.ok(C.filterDishes(s.dishes, { include: '梅干菜 鸡爪', ingredientMode: 'all' }).some(d => d.id === feet.id));
+  assert.ok(C.filterDishes(s.dishes, { query: '南瓜丝', categories: ['素菜'] }).some(d => d.id === pumpkin.id));
+  assert.ok(!C.filterDishes(s.dishes, { exclude: '大豆' }).some(d => d.id === feet.id));
+  assert.ok(C.filterDishes(s.dishes, { exclude: '大豆' }).some(d => d.id === pumpkin.id));
+  const total = C.aggregate(C.mealEntries([feet, pumpkin], 3, { [feet.id]: { mode: 'manual', scale: .5, locked: true } }));
+  assert.equal(total.shopping.find(r => r.name === '鸡爪').amount, 250);
+  assert.equal(total.shopping.find(r => r.name === '梅干菜').amount, 20);
+  assert.equal(total.shopping.find(r => r.name === '嫩南瓜').amount, 600);
+  assert.equal(total.shopping.find(r => r.name === '大蒜').amount, 22.5);
+  assert.equal(total.nutrition.calories, feet.nutrition.calories + pumpkin.nutrition.calories * 3);
+  const decoded = C.decodeShare(C.encodeShare({ v: 1, people: 2, dishes: [feet, pumpkin] }));
+  assert.deepEqual(decoded.dishes.map(d => d.name), ['梅干菜鸡爪', '炒嫩南瓜丝']);
 });
