@@ -5,12 +5,202 @@
   else root.MenuSeed = data;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
+  // 网络菜品参考图；完整来源及校验信息见 assets/dishes/sources.json。
+  const photos = {
+    "dish-1": {
+      "image": "assets/dishes/dish-1.jpg",
+      "imageCredit": {
+        "title": "Hunan cuisine, stir-fried tomato with eggs.jpg",
+        "author": "Huangdan2060",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_stir-fried_tomato_with_eggs.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-3": {
+      "image": "assets/dishes/dish-3.jpg",
+      "imageCredit": {
+        "title": "可乐鸡翅.jpg",
+        "author": "Wuzhiya",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%AF%E4%B9%90%E9%B8%A1%E7%BF%85.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-16": {
+      "image": "assets/dishes/dish-16.jpg",
+      "imageCredit": {
+        "title": "Hunan cuisine, vinegar potato wire.jpg",
+        "author": "Huangdan2060",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_vinegar_potato_wire.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-19": {
+      "image": "assets/dishes/dish-19.jpg",
+      "imageCredit": {
+        "title": "Rice bowl with boiled rice, 2008.jpg",
+        "author": "DocChewbacca",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rice_bowl_with_boiled_rice,_2008.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-31": {
+      "image": "assets/dishes/dish-31.jpg",
+      "imageCredit": {
+        "title": "Red braised pork (20141106191221).JPG",
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Red_braised_pork_(20141106191221).JPG",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-32": {
+      "image": "assets/dishes/dish-32.jpg",
+      "imageCredit": {
+        "title": "HK CWB 銅鑼灣廣場 Causeway Bay Plaza 太湖海鮮城 Tai Woo Seafood Restaurant food Jan 2017 Lnv2 西蘭花炒蝦仁球 prawn n vegetable.jpg",
+        "author": "Loochanguemikar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3%E5%BB%A3%E5%A0%B4_Causeway_Bay_Plaza_%E5%A4%AA%E6%B9%96%E6%B5%B7%E9%AE%AE%E5%9F%8E_Tai_Woo_Seafood_Restaurant_food_Jan_2017_Lnv2_%E8%A5%BF%E8%98%AD%E8%8A%B1%E7%82%92%E8%9D%A6%E4%BB%81%E7%90%83_prawn_n_vegetable.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-36": {
+      "image": "assets/dishes/dish-36.jpg",
+      "imageCredit": {
+        "title": "Laziji 辣子鸡.jpg",
+        "author": "Suginami",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-38": {
+      "image": "assets/dishes/dish-38.jpg",
+      "imageCredit": {
+        "title": "Steamed Shrimp & Vermicelli in Garlic Sauce (6955843275).jpg",
+        "author": "Daniel Lombraña González from Madrid, Spain",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Steamed_Shrimp_%26_Vermicelli_in_Garlic_Sauce_(6955843275).jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-39": {
+      "image": "assets/dishes/dish-39.jpg",
+      "imageCredit": {
+        "title": "Shandong-Style Braised Prawns.jpg",
+        "author": "Zheng Zhou",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shandong-Style_Braised_Prawns.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-40": {
+      "image": "assets/dishes/dish-40.jpg",
+      "imageCredit": {
+        "title": "Tomato and egg soup.jpg",
+        "author": "NNU-10-HanRongrong",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tomato_and_egg_soup.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-44": {
+      "image": "assets/dishes/dish-44.jpg",
+      "imageCredit": {
+        "title": "糖醋排骨 Sugar and Vinegar Pork Ribs - Chen's Mapo Tofu (1483819272).jpg",
+        "author": "Alpha from Melbourne, Australia",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8_Sugar_and_Vinegar_Pork_Ribs_-_Chen%27s_Mapo_Tofu_(1483819272).jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-46": {
+      "image": "assets/dishes/dish-46.jpg",
+      "imageCredit": {
+        "title": "Egg Fried Rice from a Chinese Home.jpg",
+        "author": "Tofu fighting",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Egg_Fried_Rice_from_a_Chinese_Home.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-49": {
+      "image": "assets/dishes/dish-49.jpg",
+      "imageCredit": {
+        "title": "Hunan cuisine, fried water spinach.jpg",
+        "author": "Huangdan2060",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_fried_water_spinach.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-58": {
+      "image": "assets/dishes/dish-58.jpg",
+      "imageCredit": {
+        "title": "Fish-flavoured shredded pork at Meizhou Dongpo Restaurant Shangdi (20190808185406).jpg",
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish-flavoured_shredded_pork_at_Meizhou_Dongpo_Restaurant_Shangdi_(20190808185406).jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-60": {
+      "image": "assets/dishes/dish-60.jpg",
+      "imageCredit": {
+        "title": "Pine and Crane DTLA - smashed cucumber salad.jpg",
+        "author": "Benoît Prieur",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_-_smashed_cucumber_salad.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-61": {
+      "image": "assets/dishes/dish-61.jpg",
+      "imageCredit": {
+        "title": "Authentic Mapo Tofu.jpg",
+        "author": "Sichuanfoodlover",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-65": {
+      "image": "assets/dishes/dish-65.jpg",
+      "imageCredit": {
+        "title": "Tofu with Century Egg.jpg",
+        "author": "Tbatb",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tofu_with_Century_Egg.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    }
+  };
   const source = '内置示例配方粗估，未核验；请按实际配方或包装营养表修订';
   const i = (name, amount, unit = 'g', role = '主料') => ({ name, amount, unit, role });
   const seasoning = (...rows) => rows.map(([n, a, u]) => i(n, a, u || 'g', '调味'));
   const make = (id, name, category, emoji, note, prep, cook, ingredients, steps, nutrients, extra = {}) => ({
     id: `dish-${id}`, name, category, emoji, note, prepMinutes: prep, cookMinutes: cook,
-    servings: 2, difficulty: '简单', cost: null, image: '',
+    servings: 2, difficulty: '简单', cost: null, image: photos[`dish-${id}`]?.image || '', imageCredit: photos[`dish-${id}`]?.imageCredit || null,
     ingredients, steps, tastes: ['不辣'], methods: ['炒'], scenes: ['工作日'], tags: [],
     tools: ['炒锅'], allergens: [], substitutions: '',
     nutrition: Object.fromEntries(['calories', 'protein', 'fat', 'carbs', 'fiber', 'sodium'].map((k, j) => [k, nutrients[j] ?? null])),

@@ -28,6 +28,7 @@ function launch(initial) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8'), context);
   function emit(type, target) { for (const handler of handlers.get(type) || []) handler({ target }); assert.equal(errors.length, 0, errors.map(String).join('\n')); }
   return { element, current: () => JSON.parse(storage.get('private-menu-v1')),
+    imageError(target) { emit('error', target); },
     change(dataset, value, checked = false) { emit('change', { dataset, value, checked, checkValidity: () => true }); },
     click(action, extra = {}) { const target = { dataset: { action, ...extra }, closest: query => query === '[data-action]' ? target : null }; emit('click', target); }
   };
@@ -88,6 +89,21 @@ test('shared meal links contain the visible production quantities', () => {
   const encoded = app.element('dialogContent').innerHTML.match(/#meal=([A-Za-z0-9_-]+)/)[1];
   const shared = C.decodeShare(encoded);
   assert.equal(shared.portions['dish-1'].scale, .4); assert.equal(shared.people, 3);
+  assert.equal(shared.dishes[0].image, 'https://menu.example/assets/dishes/dish-1.jpg');
+  assert.ok(shared.dishes[0].imageCredit.author);
+});
+test('photo cards and details show attribution and image failures reveal the icon fallback', () => {
+  const app = launch(initialMeal());
+  assert.match(app.element('dishGrid').innerHTML, /assets\/dishes\/dish-1.jpg/);
+  assert.match(app.element('dishGrid').innerHTML, /class="photo-credit"/);
+  app.click('detail', { id: 'dish-1' });
+  assert.match(app.element('dialogContent').innerHTML, /原图与来源/);
+  assert.match(app.element('dialogContent').innerHTML, /creativecommons.org/);
+  const caption = { textContent: '菜品参考图' }, classes = [];
+  const frame = { classList: { add: value => classes.push(value) }, querySelector: () => caption };
+  const image = { dataset: { dishPhoto: 'true' }, hidden: false, closest: () => frame };
+  app.imageError(image);
+  assert.equal(image.hidden, true); assert.deepEqual(classes, ['photo-failed']); assert.equal(caption.textContent, '图标示意');
 });
 test('loading weekly plans and reusing historical recipes retains fixed amounts after ID conflicts', () => {
   const s = initialMeal(), d = s.dishes.find(d => d.id === 'dish-1');

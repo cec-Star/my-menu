@@ -15,10 +15,29 @@
   const people = n => Math.min(50, Math.max(1, Math.round(num(n, 2, 50))));
   const split = str => [...new Set(text(str, 500).split(/[\s,，、;；]+/).filter(Boolean))];
   const round = n => Math.round((n + Number.EPSILON) * 10) / 10;
+  function safeLink(url) {
+    try { const u = new URL(text(url, 4000)); return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password ? u.href : ''; } catch { return ''; }
+  }
   function safeImage(url) {
     const value = text(url, 450000);
     if (/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(value)) return value;
-    try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password ? u.href : ''; } catch { return ''; }
+    if (/^assets\/dishes\/dish-\d+\.jpg$/.test(value)) return value;
+    return safeLink(value);
+  }
+  function normalizeImageCredit(raw, image) {
+    if (!image || !raw || typeof raw !== 'object') return null;
+    const source = safeLink(raw.source), licenseUrl = safeLink(raw.licenseUrl), author = text(raw.author, 500), license = text(raw.license, 80);
+    if (!source || !licenseUrl || !author || !license) return null;
+    return { title: text(raw.title, 500), author, license, licenseUrl, source, changes: text(raw.changes, 500) };
+  }
+  function shareImage(image, base) {
+    if (image.startsWith('data:')) return '';
+    if (!image.startsWith('assets/')) return safeImage(image);
+    try {
+      const u = new URL(base);
+      if (!['http:', 'https:'].includes(u.protocol) || ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname)) return '';
+      return safeLink(new URL(image, u.href).href);
+    } catch { return ''; }
   }
   function normalizeDish(raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('菜品必须是对象');
@@ -43,9 +62,9 @@
       nutrition[key] = num(value);
     }
     if (raw.cost !== null && raw.cost !== '' && raw.cost !== undefined && num(raw.cost) === null) throw new Error(`${name}：成本应为非负数或留空`);
-    if (raw.image && !safeImage(raw.image)) throw new Error(`${name}：图片仅支持 HTTP(S) 链接或 PNG/JPEG/WebP 图片`);
+    if (raw.image && !safeImage(raw.image)) throw new Error(`${name}：图片仅支持 HTTP(S) 链接、内置菜图或 PNG/JPEG/WebP 图片`);
     return { id, name, category: raw.category, emoji: text(raw.emoji, 12) || '🍽️', note: text(raw.note),
-      image: safeImage(raw.image), servings: people(raw.servings), prepMinutes: Number(raw.prepMinutes), cookMinutes: Number(raw.cookMinutes),
+      image: safeImage(raw.image), imageCredit: normalizeImageCredit(raw.imageCredit, safeImage(raw.image)), servings: people(raw.servings), prepMinutes: Number(raw.prepMinutes), cookMinutes: Number(raw.cookMinutes),
       difficulty: ['简单', '适中', '进阶'].includes(raw.difficulty) ? raw.difficulty : '简单', cost: num(raw.cost), shoppingExcluded: raw.shoppingExcluded === true,
       ingredients, steps: Array.isArray(raw.steps) ? raw.steps.slice(0, 60).map(s => text(s, 2000)).filter(Boolean) : [], tastes: list(raw.tastes), methods: list(raw.methods), scenes: list(raw.scenes),
       tags: list(raw.tags), tools: list(raw.tools), allergens: list(raw.allergens), substitutions: text(raw.substitutions),
@@ -106,6 +125,7 @@
     return { rule: ['free', 'pair', 'trio', 'full', 'custom'].includes(raw.rule) ? raw.rule : 'free', count: Math.min(12, people(raw.count)), customCounts: normalizeCustomCounts(raw.customCounts), avoidRound: raw.avoidRound !== false, avoidDays: [0, 3, 7, 14].includes(Number(raw.avoidDays)) ? Number(raw.avoidDays) : 3 };
   }
   const CATALOG_VERSION = 8;
+  const IMAGE_VERSION = 1;
   // scale 表示实际制作多少道原配方，与用餐人数分开存储。
   function normalizePortions(raw, ids) {
     const result = {};
@@ -147,8 +167,15 @@
     const portions = planPortions(dishes, diners, raw);
     return dishes.map(dish => ({ dish, scale: portions[dish.id].scale }));
   }
-  function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2, portions: {} }, week: {}, history: [], savedFilters: [], drawn: [], draw: normalizeDrawSettings(), shoppingChecked: [], weekShoppingChecked: [] }; }
+  function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, imageVersion: IMAGE_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2, portions: {} }, week: {}, history: [], savedFilters: [], drawn: [], draw: normalizeDrawSettings(), shoppingChecked: [], weekShoppingChecked: [] }; }
   function applyCatalogUpdates(state, seed) {
+    if ((num(state.imageVersion, 0) || 0) < IMAGE_VERSION) {
+      for (const dish of state.dishes) {
+        const photo = seed.find(d => d.id === dish.id && d.name === dish.name && d.image);
+        if (photo && !dish.image) { dish.image = safeImage(photo.image); dish.imageCredit = normalizeImageCredit(photo.imageCredit, dish.image); }
+      }
+      state.imageVersion = IMAGE_VERSION;
+    }
     let version = num(state.catalogVersion, 1) || 1;
     if (version >= CATALOG_VERSION) return state;
     function addBatch(first, last, nextVersion) {
@@ -198,6 +225,7 @@
     const refs = v => list(v, 500).filter(id => ids.has(id));
     const state = defaultState(dishes);
     state.catalogVersion = num(raw.catalogVersion, 1);
+    state.imageVersion = num(raw.imageVersion, 0);
     state.filters = normalizeFilters(raw.filters);
     state.favorites = refs(raw.favorites);
     state.meal = { ids: refs(raw.meal?.ids), people: people(raw.meal?.people), locked: refs(raw.meal?.locked).filter(id => raw.meal?.ids?.includes(id)), portions: normalizePortions(raw.meal?.portions, refs(raw.meal?.ids)) };
@@ -316,5 +344,5 @@
     state.dishes = target;
     return resultIds;
   }
-  return { VERSION, TYPES, NUTRIENTS, FACETS, RULES, clone, text, list, num, people, split, round, safeImage, normalizeDish, defaultFilters, normalizeFilters, normalizeCustomCounts, normalizeDrawSettings, normalizePortions, planPortions, freezePortions, remapPortions, mealEntries, matches, filterDishes, defaultState, normalizeState, applyCatalogUpdates, aggregate, shuffle, drawMeal, dateKey, validDate, addDays, monday, removeDish, encodeShare, decodeShare, mergeDishes };
+  return { VERSION, TYPES, NUTRIENTS, FACETS, RULES, clone, text, list, num, people, split, round, safeLink, safeImage, normalizeImageCredit, shareImage, normalizeDish, defaultFilters, normalizeFilters, normalizeCustomCounts, normalizeDrawSettings, normalizePortions, planPortions, freezePortions, remapPortions, mealEntries, matches, filterDishes, defaultState, normalizeState, applyCatalogUpdates, aggregate, shuffle, drawMeal, dateKey, validDate, addDays, monday, removeDish, encodeShare, decodeShare, mergeDishes };
 });
