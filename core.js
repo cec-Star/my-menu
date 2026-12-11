@@ -21,7 +21,7 @@
   function safeImage(url) {
     const value = text(url, 450000);
     if (/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(value)) return value;
-    if (/^assets\/dishes\/dish-\d+\.jpg$/.test(value)) return value;
+    if (/^assets\/dishes\/dish-\d+\.(jpg|png)$/.test(value)) return value;
     return safeLink(value);
   }
   function normalizeImageCredit(raw, image) {
@@ -125,7 +125,7 @@
     return { rule: ['free', 'pair', 'trio', 'full', 'custom'].includes(raw.rule) ? raw.rule : 'free', count: Math.min(12, people(raw.count)), customCounts: normalizeCustomCounts(raw.customCounts), avoidRound: raw.avoidRound !== false, avoidDays: [0, 3, 7, 14].includes(Number(raw.avoidDays)) ? Number(raw.avoidDays) : 3 };
   }
   const CATALOG_VERSION = 8;
-  const IMAGE_VERSION = 3;
+  const IMAGE_VERSION = 4;
   // scale 表示实际制作多少道原配方，与用餐人数分开存储。
   function normalizePortions(raw, ids) {
     const result = {};
@@ -172,9 +172,9 @@
     const previousImageVersion = num(state.imageVersion, 0) || 0;
     if (previousImageVersion < IMAGE_VERSION) {
       for (const dish of state.dishes) {
-        // 仅补当前用户尚未收到的图片批次，保留上一批更新后主动清空的图片。
+        // 仅补尚未收到的图片批次；替换指定的旧内置配图，保留自定义图片。
         const photo = seed.find(d => d.id === dish.id && d.name === dish.name && d.image && (d.photoRevision || 1) > previousImageVersion);
-        if (photo && !dish.image) { dish.image = safeImage(photo.image); dish.imageCredit = normalizeImageCredit(photo.imageCredit, dish.image); }
+        if (photo && (!dish.image || photo.photoReplaces?.includes(dish.image))) { dish.image = safeImage(photo.image); dish.imageCredit = normalizeImageCredit(photo.imageCredit, dish.image); }
       }
       state.imageVersion = IMAGE_VERSION;
     }

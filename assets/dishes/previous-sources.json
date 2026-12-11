@@ -1,0 +1,16 @@
+{
+  "assets/dishes/dish-67.jpg": {
+    "name": "家常豆腐",
+    "image": "assets/dishes/dish-67.jpg",
+    "version": 2,
+    "title": "Stir-Fried Tofu.jpg",
+    "author": "6ibberish",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stir-Fried_Tofu.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/40/Stir-Fried_Tofu.jpg",
+    "sha256": "f14b0f8f87310692f95e5796683b5ad119b453761072a25c5dc1d52e06b71263",
+    "bytes": 274473,
+    "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+  }
+}

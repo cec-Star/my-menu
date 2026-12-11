@@ -167,6 +167,32 @@
     "bytes": 256435,
     "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
   },
+  "dish-34": {
+    "name": "醋溜白菜",
+    "image": "assets/dishes/dish-34.png",
+    "version": 4,
+    "provenance": "user-provided",
+    "title": "醋溜白菜（用户提供）",
+    "sourceLabel": "用户在聊天中提供",
+    "sha256": "5fb90ef1fa4651b6046242e8a1c083c80b5a5d2e387c104d08845487ffdf2ab4",
+    "bytes": 951847,
+    "width": 685,
+    "height": 794,
+    "changes": "用户提供的原始 PNG 文件；未修改图片文件，页面按容器裁切显示。"
+  },
+  "dish-35": {
+    "name": "玉米排骨汤",
+    "image": "assets/dishes/dish-35.png",
+    "version": 4,
+    "provenance": "user-provided",
+    "title": "玉米排骨汤（用户提供）",
+    "sourceLabel": "用户在聊天中提供",
+    "sha256": "f655a169ff8936822409408dabd81ec2b7fe93be5dca13aab9b6a01f8c7d02d0",
+    "bytes": 411371,
+    "width": 631,
+    "height": 350,
+    "changes": "用户提供的原始 PNG 文件；未修改图片文件，页面按容器裁切显示。"
+  },
   "dish-36": {
     "name": "辣子鸡",
     "image": "assets/dishes/dish-36.jpg",
@@ -279,6 +305,19 @@
     "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。",
     "version": 1
   },
+  "dish-48": {
+    "name": "徐福烩饭",
+    "image": "assets/dishes/dish-48.png",
+    "version": 4,
+    "provenance": "user-provided",
+    "title": "徐福烩饭（用户提供）",
+    "sourceLabel": "用户在聊天中提供",
+    "sha256": "ef9104c05f612680d48dc5fda9fda277b9f22c5d0e8c4f9995b5a22f025dae12",
+    "bytes": 683398,
+    "width": 612,
+    "height": 605,
+    "changes": "用户提供的原始 PNG 文件；未修改图片文件，页面按容器裁切显示。"
+  },
   "dish-49": {
     "name": "清炒空心菜",
     "image": "assets/dishes/dish-49.jpg",
@@ -292,6 +331,19 @@
     "bytes": 127020,
     "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。",
     "version": 1
+  },
+  "dish-50": {
+    "name": "香菇滑鸡",
+    "image": "assets/dishes/dish-50.png",
+    "version": 4,
+    "provenance": "user-provided",
+    "title": "香菇滑鸡（用户提供）",
+    "sourceLabel": "用户在聊天中提供",
+    "sha256": "ff3715b17ac286991543fa73efa256d6a182233dc9f2e0440d72fc8fd04e26df",
+    "bytes": 1056673,
+    "width": 784,
+    "height": 713,
+    "changes": "用户提供的原始 PNG 文件；未修改图片文件，页面按容器裁切显示。"
   },
   "dish-51": {
     "name": "辣椒炒肉",
@@ -407,17 +459,19 @@
   },
   "dish-67": {
     "name": "家常豆腐",
-    "image": "assets/dishes/dish-67.jpg",
-    "version": 2,
-    "title": "Stir-Fried Tofu.jpg",
-    "author": "6ibberish",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Stir-Fried_Tofu.jpg",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/4/40/Stir-Fried_Tofu.jpg",
-    "sha256": "f14b0f8f87310692f95e5796683b5ad119b453761072a25c5dc1d52e06b71263",
-    "bytes": 274473,
-    "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+    "image": "assets/dishes/dish-67.png",
+    "version": 4,
+    "provenance": "user-provided",
+    "title": "家常豆腐（用户提供）",
+    "sourceLabel": "用户在聊天中提供",
+    "sha256": "0bdda0447203116ae7776111fc57f143cf94875bb91b0307939655bbba683861",
+    "bytes": 143187,
+    "width": 323,
+    "height": 187,
+    "changes": "用户提供的原始 PNG 文件；未修改图片文件，页面按容器裁切显示。",
+    "replaces": [
+      "assets/dishes/dish-67.jpg"
+    ]
   },
   "dish-68": {
     "name": "韩式辣酱海鲜汤",
@@ -446,6 +500,19 @@
     "sha256": "7021b442136842b65c36fb976a0dbdf6ae642de4afa3a5e1547ce0b613c1d919",
     "bytes": 293181,
     "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+  },
+  "dish-73": {
+    "name": "猪肝菠菜汤",
+    "image": "assets/dishes/dish-73.png",
+    "version": 4,
+    "provenance": "user-provided",
+    "title": "猪肝菠菜汤（用户提供）",
+    "sourceLabel": "用户在聊天中提供",
+    "sha256": "2186106c2dc6599a00953b74fe6ef8108b1f155d1109be37a0b018d9fd129a9f",
+    "bytes": 477830,
+    "width": 633,
+    "height": 518,
+    "changes": "用户提供的原始 PNG 文件；未修改图片文件，页面按容器裁切显示。"
   },
   "dish-75": {
     "name": "清炖牛肋条",

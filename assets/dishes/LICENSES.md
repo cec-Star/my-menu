@@ -1,8 +1,23 @@
-# 菜品参考照片来源与许可
+# 菜品图片来源与许可
 
-本目录收录从 Wikimedia Commons 获取的 39 张菜品参考照片。每张照片沿用各自原始许可，许可不改变项目其余代码的许可。照片为 Wikimedia 提供的缩略图或原图，文件未再编辑；网页使用 object-fit 按显示容器裁切。实际食材、做法与摆盘以本项目菜谱为准。
+当前菜单共有 44 道菜配置图片，其中 38 张来自 Wikimedia Commons，6 张由用户在聊天中提供。各张照片的许可不改变项目其余代码的许可。图片文件未再编辑；网页使用 object-fit 按显示容器裁切。实际食材、做法与摆盘以本项目菜谱为准。
 
-完整下载地址、图片批次、文件大小及 SHA-256 校验值见 [sources.json](sources.json)。第一批 17 张、第二批 13 张、第三批 9 张；版本号用于只给旧数据补充新批次，保留用户主动移除的旧图片。CC BY-SA 图片及其改作继续遵循对应的相同方式共享许可。KOGL Type 1 图片按要求标明作者与原始来源。不同地区做法的配料差异记录在 sources.json 的 changes 字段，并在菜品详情展示。
+完整图片批次、文件大小及 SHA-256 校验值见 [sources.json](sources.json)。前三批分别加入 17、13、9 张网络参考图；第四批加入 6 张用户提供的 PNG，其中家常豆腐替换原有图片，其余 5 道为新增配图。版本号用于给旧数据补充新批次，同时保留自定义图片。CC BY-SA 图片及其改作继续遵循对应的相同方式共享许可。KOGL Type 1 图片按要求标明作者与原始来源。不同地区做法的配料差异记录在 sources.json 的 changes 字段，并在菜品详情展示。
+
+## 用户提供的图片
+
+以下图片来自用户在聊天中提供的附件，未附原始作者、来源链接或许可说明，因此不沿用被替换网络照片的作者和许可标签。
+
+| 菜品 | 文件 | 来源 |
+| --- | --- | --- |
+| 醋溜白菜 | [dish-34.png](dish-34.png) | 用户在聊天中提供 |
+| 玉米排骨汤 | [dish-35.png](dish-35.png) | 用户在聊天中提供 |
+| 徐福烩饭 | [dish-48.png](dish-48.png) | 用户在聊天中提供 |
+| 香菇滑鸡 | [dish-50.png](dish-50.png) | 用户在聊天中提供 |
+| 家常豆腐 | [dish-67.png](dish-67.png) | 用户在聊天中提供 |
+| 猪肝菠菜汤 | [dish-73.png](dish-73.png) | 用户在聊天中提供 |
+
+## 当前使用的网络参考图
 
 | 菜品 | 文件 | 作者 | 许可 | 原始来源 |
 | --- | --- | --- | --- | --- |
@@ -35,7 +50,6 @@
 | 拍黄瓜 | [dish-60.jpg](dish-60.jpg) | Benoît Prieur | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_-_smashed_cucumber_salad.jpg) |
 | 麻婆豆腐 | [dish-61.jpg](dish-61.jpg) | Sichuanfoodlover | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg) |
 | 皮蛋拌豆腐 | [dish-65.jpg](dish-65.jpg) | Tbatb | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tofu_with_Century_Egg.jpg) |
-| 家常豆腐 | [dish-67.jpg](dish-67.jpg) | 6ibberish | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stir-Fried_Tofu.jpg) |
 | 韩式辣酱海鲜汤 | [dish-68.jpg](dish-68.jpg) | Brücke-Osteuropa | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Haemultang.jpg) |
 | 红烧凤爪 | [dish-71.jpg](dish-71.jpg) | Bernard Spragg. NZ from Christchurch, New Zealand | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicken_feet._Hong_Kong._(16841735339).jpg) |
 | 清炖牛肋条 | [dish-75.jpg](dish-75.jpg) | Korean Culture and Information Service | [KOGL Type 1](https://www.kogl.or.kr/info/licenseType1.do) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Galbi-tang.jpg) |
@@ -45,3 +59,11 @@
 | 炒花蛤 | [dish-88.jpg](dish-88.jpg) | Lauyuenkuema3 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HK_%E9%95%B7%E6%B4%B2_Cheung_Chau_%E8%88%88%E6%A8%82%E6%B5%B7%E9%AE%AE_Hing_Lok_Seafoods_Restaurant_black_bean_%E8%B1%86%E8%B1%89_pan_fried_shell_Sept-2013.JPG) |
 | 菠菜豆腐汤 | [dish-89.jpg](dish-89.jpg) | NeoBatfreak | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spinach_Tofu_Soup_-_%E8%8F%A0%E8%8F%9C%E8%B1%86%E8%85%90%E6%B9%AF_(Emerald_%26_White_Jade_Soup_-_%E7%BF%A1%E7%BF%A0%E7%99%BD%E7%8E%89%E6%B9%AF).jpg) |
 | 豆角炒肉 | [dish-91.jpg](dish-91.jpg) | Ewan Munro from London, UK | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sichuan%27s_Spicy_Green_Beans_at_Sichuan_Restaurant,_Acton,_London_(4466367167).jpg) |
+
+## 保留的旧图片
+
+为保持历史记录及旧分享中的图片与署名对应，原家常豆腐 JPG 文件继续保留，不再用于新菜单的默认配图；其元数据见 [previous-sources.json](previous-sources.json)。
+
+| 菜品 | 文件 | 作者 | 许可 | 原始来源 |
+| --- | --- | --- | --- | --- |
+| 家常豆腐 | [dish-67.jpg](dish-67.jpg) | 6ibberish | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stir-Fried_Tofu.jpg) |

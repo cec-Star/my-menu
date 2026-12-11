@@ -151,6 +151,16 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-34": {
+      "image": "assets/dishes/dish-34.png",
+      "version": 4,
+      "imageCredit": null
+    },
+    "dish-35": {
+      "image": "assets/dishes/dish-35.png",
+      "version": 4,
+      "imageCredit": null
+    },
     "dish-36": {
       "image": "assets/dishes/dish-36.jpg",
       "version": 1,
@@ -247,6 +257,11 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-48": {
+      "image": "assets/dishes/dish-48.png",
+      "version": 4,
+      "imageCredit": null
+    },
     "dish-49": {
       "image": "assets/dishes/dish-49.jpg",
       "version": 1,
@@ -258,6 +273,11 @@
         "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_fried_water_spinach.jpg",
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
+    },
+    "dish-50": {
+      "image": "assets/dishes/dish-50.png",
+      "version": 4,
+      "imageCredit": null
     },
     "dish-51": {
       "image": "assets/dishes/dish-51.jpg",
@@ -356,16 +376,12 @@
       }
     },
     "dish-67": {
-      "image": "assets/dishes/dish-67.jpg",
-      "version": 2,
-      "imageCredit": {
-        "title": "Stir-Fried Tofu.jpg",
-        "author": "6ibberish",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Stir-Fried_Tofu.jpg",
-        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
-      }
+      "image": "assets/dishes/dish-67.png",
+      "version": 4,
+      "replaces": [
+        "assets/dishes/dish-67.jpg"
+      ],
+      "imageCredit": null
     },
     "dish-68": {
       "image": "assets/dishes/dish-68.jpg",
@@ -390,6 +406,11 @@
         "source": "https://commons.wikimedia.org/wiki/File:Chicken_feet._Hong_Kong._(16841735339).jpg",
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
+    },
+    "dish-73": {
+      "image": "assets/dishes/dish-73.png",
+      "version": 4,
+      "imageCredit": null
     },
     "dish-75": {
       "image": "assets/dishes/dish-75.jpg",
@@ -481,7 +502,7 @@
   const seasoning = (...rows) => rows.map(([n, a, u]) => i(n, a, u || 'g', '调味'));
   const make = (id, name, category, emoji, note, prep, cook, ingredients, steps, nutrients, extra = {}) => ({
     id: `dish-${id}`, name, category, emoji, note, prepMinutes: prep, cookMinutes: cook,
-    servings: 2, difficulty: '简单', cost: null, image: photos[`dish-${id}`]?.image || '', imageCredit: photos[`dish-${id}`]?.imageCredit || null, photoRevision: photos[`dish-${id}`]?.version || 0,
+    servings: 2, difficulty: '简单', cost: null, image: photos[`dish-${id}`]?.image || '', imageCredit: photos[`dish-${id}`]?.imageCredit || null, photoRevision: photos[`dish-${id}`]?.version || 0, photoReplaces: photos[`dish-${id}`]?.replaces || [],
     ingredients, steps, tastes: ['不辣'], methods: ['炒'], scenes: ['工作日'], tags: [],
     tools: ['炒锅'], allergens: [], substitutions: '',
     nutrition: Object.fromEntries(['calories', 'protein', 'fat', 'carbs', 'fiber', 'sodium'].map((k, j) => [k, nutrients[j] ?? null])),
