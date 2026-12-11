@@ -9,6 +9,7 @@
   const photos = {
     "dish-1": {
       "image": "assets/dishes/dish-1.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Hunan cuisine, stir-fried tomato with eggs.jpg",
         "author": "Huangdan2060",
@@ -18,8 +19,21 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-2": {
+      "image": "assets/dishes/dish-2.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "Stir-fried broccoli.jpg",
+        "author": "Fumikas Sagisavas",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Stir-fried_broccoli.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
     "dish-3": {
       "image": "assets/dishes/dish-3.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "可乐鸡翅.jpg",
         "author": "Wuzhiya",
@@ -29,8 +43,45 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-5": {
+      "image": "assets/dishes/dish-5.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "酸菜鱼 Preserved Mustard Green with Fish - Charming Spice AUD24.80 (4104355401).jpg",
+        "author": "Alpha from Melbourne, Australia",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E9%85%B8%E8%8F%9C%E9%B1%BC_Preserved_Mustard_Green_with_Fish_-_Charming_Spice_AUD24.80_(4104355401).jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-10": {
+      "image": "assets/dishes/dish-10.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "Loumeidish.jpg",
+        "author": "Kent Wang from (optional)",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Loumeidish.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-13": {
+      "image": "assets/dishes/dish-13.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "清蒸鲈鱼.jpg",
+        "author": "Walter Grassroot",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E8%92%B8%E9%B2%88%E9%B1%BC.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
     "dish-16": {
       "image": "assets/dishes/dish-16.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Hunan cuisine, vinegar potato wire.jpg",
         "author": "Huangdan2060",
@@ -42,6 +93,7 @@
     },
     "dish-19": {
       "image": "assets/dishes/dish-19.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Rice bowl with boiled rice, 2008.jpg",
         "author": "DocChewbacca",
@@ -51,8 +103,21 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-22": {
+      "image": "assets/dishes/dish-22.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "GD 廣東 Guangdong 汕頭 Shantou 汕特 日日香鵝肉飯店 Ri Ri Xiang Goose Food Restaurant 海鮮 seafood 蒸倉魚 steamed fish December 2023 Red7 01.jpg",
+        "author": "Tang HungTze Fat",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E6%B1%95%E9%A0%AD_Shantou_%E6%B1%95%E7%89%B9_%E6%97%A5%E6%97%A5%E9%A6%99%E9%B5%9D%E8%82%89%E9%A3%AF%E5%BA%97_Ri_Ri_Xiang_Goose_Food_Restaurant_%E6%B5%B7%E9%AE%AE_seafood_%E8%92%B8%E5%80%89%E9%AD%9A_steamed_fish_December_2023_Red7_01.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
     "dish-31": {
       "image": "assets/dishes/dish-31.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Red braised pork (20141106191221).JPG",
         "author": "N509FZ",
@@ -64,6 +129,7 @@
     },
     "dish-32": {
       "image": "assets/dishes/dish-32.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "HK CWB 銅鑼灣廣場 Causeway Bay Plaza 太湖海鮮城 Tai Woo Seafood Restaurant food Jan 2017 Lnv2 西蘭花炒蝦仁球 prawn n vegetable.jpg",
         "author": "Loochanguemikar",
@@ -73,8 +139,21 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-33": {
+      "image": "assets/dishes/dish-33.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "Stir-fried Indian Lettuce.jpg",
+        "author": "Ceeseven",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Stir-fried_Indian_Lettuce.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
     "dish-36": {
       "image": "assets/dishes/dish-36.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Laziji 辣子鸡.jpg",
         "author": "Suginami",
@@ -86,6 +165,7 @@
     },
     "dish-38": {
       "image": "assets/dishes/dish-38.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Steamed Shrimp & Vermicelli in Garlic Sauce (6955843275).jpg",
         "author": "Daniel Lombraña González from Madrid, Spain",
@@ -97,6 +177,7 @@
     },
     "dish-39": {
       "image": "assets/dishes/dish-39.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Shandong-Style Braised Prawns.jpg",
         "author": "Zheng Zhou",
@@ -108,6 +189,7 @@
     },
     "dish-40": {
       "image": "assets/dishes/dish-40.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Tomato and egg soup.jpg",
         "author": "NNU-10-HanRongrong",
@@ -119,6 +201,7 @@
     },
     "dish-44": {
       "image": "assets/dishes/dish-44.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "糖醋排骨 Sugar and Vinegar Pork Ribs - Chen's Mapo Tofu (1483819272).jpg",
         "author": "Alpha from Melbourne, Australia",
@@ -130,6 +213,7 @@
     },
     "dish-46": {
       "image": "assets/dishes/dish-46.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Egg Fried Rice from a Chinese Home.jpg",
         "author": "Tofu fighting",
@@ -141,6 +225,7 @@
     },
     "dish-49": {
       "image": "assets/dishes/dish-49.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Hunan cuisine, fried water spinach.jpg",
         "author": "Huangdan2060",
@@ -150,8 +235,45 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-51": {
+      "image": "assets/dishes/dish-51.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "Hunan cuisine, fried pork with pepper.jpg",
+        "author": "Huangdan2060",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_fried_pork_with_pepper.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-55": {
+      "image": "assets/dishes/dish-55.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "HK 沙田北 Shatin North 石門 Shek Mun 安群街 On Kwan Street 京瑞廣場 Kings Wing Plaza shop 南京金陵湯包 Nanjing Jinling Dumpling Restaurant Feb 2019 SSG 05.jpg",
+        "author": "Limsd Parrk Yuewai",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%99%E7%94%B0%E5%8C%97_Shatin_North_%E7%9F%B3%E9%96%80_Shek_Mun_%E5%AE%89%E7%BE%A4%E8%A1%97_On_Kwan_Street_%E4%BA%AC%E7%91%9E%E5%BB%A3%E5%A0%B4_Kings_Wing_Plaza_shop_%E5%8D%97%E4%BA%AC%E9%87%91%E9%99%B5%E6%B9%AF%E5%8C%85_Nanjing_Jinling_Dumpling_Restaurant_Feb_2019_SSG_05.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-57": {
+      "image": "assets/dishes/dish-57.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "HK 海怡半島 South Horizons 住戶俱樂部 Residents Club Dinner Western style Chinese food 東菇 Mushroom Vegetable Jan-2013.JPG",
+        "author": "Yadorkdomrau",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:HK_%E6%B5%B7%E6%80%A1%E5%8D%8A%E5%B3%B6_South_Horizons_%E4%BD%8F%E6%88%B6%E4%BF%B1%E6%A8%82%E9%83%A8_Residents_Club_Dinner_Western_style_Chinese_food_%E6%9D%B1%E8%8F%87_Mushroom_Vegetable_Jan-2013.JPG",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
     "dish-58": {
       "image": "assets/dishes/dish-58.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Fish-flavoured shredded pork at Meizhou Dongpo Restaurant Shangdi (20190808185406).jpg",
         "author": "N509FZ",
@@ -163,6 +285,7 @@
     },
     "dish-60": {
       "image": "assets/dishes/dish-60.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Pine and Crane DTLA - smashed cucumber salad.jpg",
         "author": "Benoît Prieur",
@@ -174,6 +297,7 @@
     },
     "dish-61": {
       "image": "assets/dishes/dish-61.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Authentic Mapo Tofu.jpg",
         "author": "Sichuanfoodlover",
@@ -185,12 +309,61 @@
     },
     "dish-65": {
       "image": "assets/dishes/dish-65.jpg",
+      "version": 1,
       "imageCredit": {
         "title": "Tofu with Century Egg.jpg",
         "author": "Tbatb",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Tofu_with_Century_Egg.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-67": {
+      "image": "assets/dishes/dish-67.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "Stir-Fried Tofu.jpg",
+        "author": "6ibberish",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Stir-Fried_Tofu.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-71": {
+      "image": "assets/dishes/dish-71.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "Chicken feet. Hong Kong. (16841735339).jpg",
+        "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Chicken_feet._Hong_Kong._(16841735339).jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-81": {
+      "image": "assets/dishes/dish-81.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "Shrimp-asparagus stir fry (4768616585).jpg",
+        "author": "jeffreyw",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shrimp-asparagus_stir_fry_(4768616585).jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-86": {
+      "image": "assets/dishes/dish-86.jpg",
+      "version": 2,
+      "imageCredit": {
+        "title": "BOILED OR STEAMED OKRA FROM GARDEN TO TABLE.jpg",
+        "author": "Elmer Centeno Guevarra",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:BOILED_OR_STEAMED_OKRA_FROM_GARDEN_TO_TABLE.jpg",
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     }
@@ -200,7 +373,7 @@
   const seasoning = (...rows) => rows.map(([n, a, u]) => i(n, a, u || 'g', '调味'));
   const make = (id, name, category, emoji, note, prep, cook, ingredients, steps, nutrients, extra = {}) => ({
     id: `dish-${id}`, name, category, emoji, note, prepMinutes: prep, cookMinutes: cook,
-    servings: 2, difficulty: '简单', cost: null, image: photos[`dish-${id}`]?.image || '', imageCredit: photos[`dish-${id}`]?.imageCredit || null,
+    servings: 2, difficulty: '简单', cost: null, image: photos[`dish-${id}`]?.image || '', imageCredit: photos[`dish-${id}`]?.imageCredit || null, photoRevision: photos[`dish-${id}`]?.version || 0,
     ingredients, steps, tastes: ['不辣'], methods: ['炒'], scenes: ['工作日'], tags: [],
     tools: ['炒锅'], allergens: [], substitutions: '',
     nutrition: Object.fromEntries(['calories', 'protein', 'fat', 'carbs', 'fiber', 'sodium'].map((k, j) => [k, nutrients[j] ?? null])),

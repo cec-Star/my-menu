@@ -8,11 +8,12 @@ const seed = require('../data.js');
 const sources = require('../assets/dishes/sources.json');
 
 test('each bundled photo has matching attribution, an actual JPEG file and a verified source hash', () => {
-  assert.equal(Object.keys(sources).length, 17);
-  assert.equal(seed.filter(d => d.image).length, 17);
+  assert.equal(Object.keys(sources).length, 30);
+  assert.equal(seed.filter(d => d.image).length, 30);
   for (const [id, source] of Object.entries(sources)) {
     const dish = C.normalizeDish(seed.find(d => d.id === id));
     assert.equal(dish.name, source.name); assert.equal(dish.image, source.image);
+    assert.equal(seed.find(d => d.id === id).photoRevision, source.version);
     const bytes = fs.readFileSync(path.join(__dirname, '..', source.image));
     assert.deepEqual([...bytes.subarray(0, 2)], [255, 216]);
     assert.equal(bytes.length, source.bytes);
@@ -21,7 +22,32 @@ test('each bundled photo has matching attribution, an actual JPEG file and a ver
     assert.equal(new URL(source.source).hostname, 'commons.wikimedia.org');
     assert.ok(['CC0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0'].includes(source.license));
   }
-  assert.equal(fs.readdirSync(path.join(__dirname, '../assets/dishes')).filter(f => f.endsWith('.jpg')).length, 17);
+  assert.equal(fs.readdirSync(path.join(__dirname, '../assets/dishes')).filter(f => f.endsWith('.jpg')).length, 30);
+});
+test('second photo batch preserves first-batch removals and user images while filling new blanks once', () => {
+  const s = C.defaultState(seed); s.imageVersion = 1;
+  const old = s.dishes.find(d => d.id === 'dish-1'); old.image = ''; old.imageCredit = null;
+  for (const dish of s.dishes) if (sources[dish.id]?.version === 2) { dish.image = ''; dish.imageCredit = null; }
+  const personal = s.dishes.find(d => d.id === 'dish-2'); personal.image = 'https://example.com/my-broccoli.jpg';
+  const renamed = s.dishes.find(d => d.id === 'dish-10'); renamed.name = '我的其他菜';
+  const fish = s.dishes.find(d => d.id === 'dish-13'); fish.note = '我的少盐配方';
+  s.history = [{ dishes: [C.clone(fish)] }];
+  C.removeDish(s, 'dish-22');
+  C.applyCatalogUpdates(s, seed);
+  assert.equal(s.imageVersion, 2); assert.equal(old.image, '');
+  assert.equal(personal.image, 'https://example.com/my-broccoli.jpg'); assert.equal(renamed.image, '');
+  assert.equal(fish.image, sources['dish-13'].image); assert.equal(fish.note, '我的少盐配方');
+  assert.equal(s.history[0].dishes[0].image, ''); assert.ok(!s.dishes.some(d => d.id === 'dish-22'));
+  fish.image = ''; fish.imageCredit = null; const snapshot = JSON.stringify(s);
+  C.applyCatalogUpdates(s, seed); assert.equal(JSON.stringify(s), snapshot);
+});
+test('both new and legacy photo groups are applied when upgrading a backup without a photo version', () => {
+  const s = C.defaultState(seed); delete s.imageVersion;
+  for (const d of s.dishes) { d.image = ''; d.imageCredit = null; }
+  const upgraded = C.applyCatalogUpdates(C.normalizeState(C.clone(s)), seed);
+  assert.equal(upgraded.imageVersion, 2); assert.equal(upgraded.dishes.filter(d => d.image).length, 30);
+  for (const d of upgraded.dishes.filter(d => d.image)) assert.equal(d.image, sources[d.id].image);
+  assert.deepEqual(C.normalizeState(C.clone(upgraded)), upgraded);
 });
 test('photo migration fills blanks once without changing recipes, custom pictures or historical snapshots', () => {
   const s = C.defaultState(seed); delete s.imageVersion;

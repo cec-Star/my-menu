@@ -125,7 +125,7 @@
     return { rule: ['free', 'pair', 'trio', 'full', 'custom'].includes(raw.rule) ? raw.rule : 'free', count: Math.min(12, people(raw.count)), customCounts: normalizeCustomCounts(raw.customCounts), avoidRound: raw.avoidRound !== false, avoidDays: [0, 3, 7, 14].includes(Number(raw.avoidDays)) ? Number(raw.avoidDays) : 3 };
   }
   const CATALOG_VERSION = 8;
-  const IMAGE_VERSION = 1;
+  const IMAGE_VERSION = 2;
   // scale 表示实际制作多少道原配方，与用餐人数分开存储。
   function normalizePortions(raw, ids) {
     const result = {};
@@ -169,9 +169,11 @@
   }
   function defaultState(seed) { return { version: VERSION, catalogVersion: CATALOG_VERSION, imageVersion: IMAGE_VERSION, dishes: seed.map(normalizeDish), filters: defaultFilters(), favorites: [], reviews: {}, meal: { ids: [], locked: [], people: 2, portions: {} }, week: {}, history: [], savedFilters: [], drawn: [], draw: normalizeDrawSettings(), shoppingChecked: [], weekShoppingChecked: [] }; }
   function applyCatalogUpdates(state, seed) {
-    if ((num(state.imageVersion, 0) || 0) < IMAGE_VERSION) {
+    const previousImageVersion = num(state.imageVersion, 0) || 0;
+    if (previousImageVersion < IMAGE_VERSION) {
       for (const dish of state.dishes) {
-        const photo = seed.find(d => d.id === dish.id && d.name === dish.name && d.image);
+        // 仅补当前用户尚未收到的图片批次，保留上一批更新后主动清空的图片。
+        const photo = seed.find(d => d.id === dish.id && d.name === dish.name && d.image && (d.photoRevision || 1) > previousImageVersion);
         if (photo && !dish.image) { dish.image = safeImage(photo.image); dish.imageCredit = normalizeImageCredit(photo.imageCredit, dish.image); }
       }
       state.imageVersion = IMAGE_VERSION;
