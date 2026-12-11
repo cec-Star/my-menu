@@ -125,7 +125,7 @@
     return { rule: ['free', 'pair', 'trio', 'full', 'custom'].includes(raw.rule) ? raw.rule : 'free', count: Math.min(12, people(raw.count)), customCounts: normalizeCustomCounts(raw.customCounts), avoidRound: raw.avoidRound !== false, avoidDays: [0, 3, 7, 14].includes(Number(raw.avoidDays)) ? Number(raw.avoidDays) : 3 };
   }
   const CATALOG_VERSION = 8;
-  const IMAGE_VERSION = 2;
+  const IMAGE_VERSION = 3;
   // scale 表示实际制作多少道原配方，与用餐人数分开存储。
   function normalizePortions(raw, ids) {
     const result = {};

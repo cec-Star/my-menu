@@ -1,8 +1,8 @@
 # 菜品参考照片来源与许可
 
-本目录收录从 Wikimedia Commons 获取的 30 张菜品参考照片。每张照片沿用各自原始许可，许可不改变项目其余代码的许可。照片为 Wikimedia 提供的缩略图或原图，文件未再编辑；网页使用 object-fit 按显示容器裁切。实际食材、做法与摆盘以本项目菜谱为准。
+本目录收录从 Wikimedia Commons 获取的 39 张菜品参考照片。每张照片沿用各自原始许可，许可不改变项目其余代码的许可。照片为 Wikimedia 提供的缩略图或原图，文件未再编辑；网页使用 object-fit 按显示容器裁切。实际食材、做法与摆盘以本项目菜谱为准。
 
-完整下载地址、图片批次、文件大小及 SHA-256 校验值见 [sources.json](sources.json)。第一批 17 张、第二批 13 张；版本号用于只给旧数据补充新批次，保留用户主动移除的旧图片。CC BY-SA 图片及其改作继续遵循对应的相同方式共享许可。
+完整下载地址、图片批次、文件大小及 SHA-256 校验值见 [sources.json](sources.json)。第一批 17 张、第二批 13 张、第三批 9 张；版本号用于只给旧数据补充新批次，保留用户主动移除的旧图片。CC BY-SA 图片及其改作继续遵循对应的相同方式共享许可。KOGL Type 1 图片按要求标明作者与原始来源。不同地区做法的配料差异记录在 sources.json 的 changes 字段，并在菜品详情展示。
 
 | 菜品 | 文件 | 作者 | 许可 | 原始来源 |
 | --- | --- | --- | --- | --- |
@@ -19,13 +19,16 @@
 | 虾仁炒西兰花 | [dish-32.jpg](dish-32.jpg) | Loochanguemikar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3%E5%BB%A3%E5%A0%B4_Causeway_Bay_Plaza_%E5%A4%AA%E6%B9%96%E6%B5%B7%E9%AE%AE%E5%9F%8E_Tai_Woo_Seafood_Restaurant_food_Jan_2017_Lnv2_%E8%A5%BF%E8%98%AD%E8%8A%B1%E7%82%92%E8%9D%A6%E4%BB%81%E7%90%83_prawn_n_vegetable.jpg) |
 | 蒜蓉油麦菜 | [dish-33.jpg](dish-33.jpg) | Ceeseven | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stir-fried_Indian_Lettuce.jpg) |
 | 辣子鸡 | [dish-36.jpg](dish-36.jpg) | Suginami | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg) |
+| 青菜汤 | [dish-37.jpg](dish-37.jpg) | Shuma Shuam CHENMIEL | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FS_%E4%BD%9B%E5%B1%B1_Foshan_%E7%A6%AA%E5%9F%8E_Chancheng_restaurant_%E6%99%9A%E9%A4%90_dinner_food_%E8%8F%9C%E6%B9%AF_vegetable_soup_May_2023_Px3_01.jpg) |
 | 蒜蓉粉丝虾 | [dish-38.jpg](dish-38.jpg) | Daniel Lombraña González from Madrid, Spain | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steamed_Shrimp_%26_Vermicelli_in_Garlic_Sauce_(6955843275).jpg) |
 | 红烧大虾 | [dish-39.jpg](dish-39.jpg) | Zheng Zhou | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shandong-Style_Braised_Prawns.jpg) |
 | 番茄蛋花汤 | [dish-40.jpg](dish-40.jpg) | NNU-10-HanRongrong | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tomato_and_egg_soup.jpg) |
+| 凉拌菠菜 | [dish-42.jpg](dish-42.jpg) | 쑤기언니 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sigeumchi-namul.jpg) |
 | 糖醋排骨 | [dish-44.jpg](dish-44.jpg) | Alpha from Melbourne, Australia | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8_Sugar_and_Vinegar_Pork_Ribs_-_Chen%27s_Mapo_Tofu_(1483819272).jpg) |
 | 蛋炒饭 | [dish-46.jpg](dish-46.jpg) | Tofu fighting | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Egg_Fried_Rice_from_a_Chinese_Home.jpg) |
 | 清炒空心菜 | [dish-49.jpg](dish-49.jpg) | Huangdan2060 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_fried_water_spinach.jpg) |
 | 辣椒炒肉 | [dish-51.jpg](dish-51.jpg) | Huangdan2060 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_fried_pork_with_pepper.jpg) |
+| 牛肉炒芹菜 | [dish-52.jpg](dish-52.jpg) | Anagoria | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2016-08-20_Stir_fried_beef_slices_with_celery_in_a_Beijing_Restaurant_anagoria.jpg) |
 | 葱爆牛肉 | [dish-55.jpg](dish-55.jpg) | Limsd Parrk Yuewai | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HK_%E6%B2%99%E7%94%B0%E5%8C%97_Shatin_North_%E7%9F%B3%E9%96%80_Shek_Mun_%E5%AE%89%E7%BE%A4%E8%A1%97_On_Kwan_Street_%E4%BA%AC%E7%91%9E%E5%BB%A3%E5%A0%B4_Kings_Wing_Plaza_shop_%E5%8D%97%E4%BA%AC%E9%87%91%E9%99%B5%E6%B9%AF%E5%8C%85_Nanjing_Jinling_Dumpling_Restaurant_Feb_2019_SSG_05.jpg) |
 | 香菇炒青菜 | [dish-57.jpg](dish-57.jpg) | Yadorkdomrau | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HK_%E6%B5%B7%E6%80%A1%E5%8D%8A%E5%B3%B6_South_Horizons_%E4%BD%8F%E6%88%B6%E4%BF%B1%E6%A8%82%E9%83%A8_Residents_Club_Dinner_Western_style_Chinese_food_%E6%9D%B1%E8%8F%87_Mushroom_Vegetable_Jan-2013.JPG) |
 | 鱼香肉丝 | [dish-58.jpg](dish-58.jpg) | N509FZ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fish-flavoured_shredded_pork_at_Meizhou_Dongpo_Restaurant_Shangdi_(20190808185406).jpg) |
@@ -33,6 +36,12 @@
 | 麻婆豆腐 | [dish-61.jpg](dish-61.jpg) | Sichuanfoodlover | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg) |
 | 皮蛋拌豆腐 | [dish-65.jpg](dish-65.jpg) | Tbatb | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tofu_with_Century_Egg.jpg) |
 | 家常豆腐 | [dish-67.jpg](dish-67.jpg) | 6ibberish | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stir-Fried_Tofu.jpg) |
+| 韩式辣酱海鲜汤 | [dish-68.jpg](dish-68.jpg) | Brücke-Osteuropa | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Haemultang.jpg) |
 | 红烧凤爪 | [dish-71.jpg](dish-71.jpg) | Bernard Spragg. NZ from Christchurch, New Zealand | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicken_feet._Hong_Kong._(16841735339).jpg) |
+| 清炖牛肋条 | [dish-75.jpg](dish-75.jpg) | Korean Culture and Information Service | [KOGL Type 1](https://www.kogl.or.kr/info/licenseType1.do) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Galbi-tang.jpg) |
+| 豆芽汤 | [dish-80.jpg](dish-80.jpg) | by HapaK at Flickr | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Korean_bean_sprout_soup-Kongnamulguk-01.jpg) |
 | 芦笋炒虾仁 | [dish-81.jpg](dish-81.jpg) | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shrimp-asparagus_stir_fry_(4768616585).jpg) |
 | 白灼秋葵 | [dish-86.jpg](dish-86.jpg) | Elmer Centeno Guevarra | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BOILED_OR_STEAMED_OKRA_FROM_GARDEN_TO_TABLE.jpg) |
+| 炒花蛤 | [dish-88.jpg](dish-88.jpg) | Lauyuenkuema3 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HK_%E9%95%B7%E6%B4%B2_Cheung_Chau_%E8%88%88%E6%A8%82%E6%B5%B7%E9%AE%AE_Hing_Lok_Seafoods_Restaurant_black_bean_%E8%B1%86%E8%B1%89_pan_fried_shell_Sept-2013.JPG) |
+| 菠菜豆腐汤 | [dish-89.jpg](dish-89.jpg) | NeoBatfreak | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spinach_Tofu_Soup_-_%E8%8F%A0%E8%8F%9C%E8%B1%86%E8%85%90%E6%B9%AF_(Emerald_%26_White_Jade_Soup_-_%E7%BF%A1%E7%BF%A0%E7%99%BD%E7%8E%89%E6%B9%AF).jpg) |
+| 豆角炒肉 | [dish-91.jpg](dish-91.jpg) | Ewan Munro from London, UK | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sichuan%27s_Spicy_Green_Beans_at_Sichuan_Restaurant,_Acton,_London_(4466367167).jpg) |

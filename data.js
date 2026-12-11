@@ -163,6 +163,18 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-37": {
+      "image": "assets/dishes/dish-37.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "FS 佛山 Foshan 禪城 Chancheng restaurant 晚餐 dinner food 菜湯 vegetable soup May 2023 Px3 01.jpg",
+        "author": "Shuma Shuam CHENMIEL",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:FS_%E4%BD%9B%E5%B1%B1_Foshan_%E7%A6%AA%E5%9F%8E_Chancheng_restaurant_%E6%99%9A%E9%A4%90_dinner_food_%E8%8F%9C%E6%B9%AF_vegetable_soup_May_2023_Px3_01.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。 配图为含其他配料的青菜汤，实际配料按本页配方。"
+      }
+    },
     "dish-38": {
       "image": "assets/dishes/dish-38.jpg",
       "version": 1,
@@ -197,6 +209,18 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Tomato_and_egg_soup.jpg",
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-42": {
+      "image": "assets/dishes/dish-42.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "Sigeumchi-namul.jpg",
+        "author": "쑤기언니",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sigeumchi-namul.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。 配图为韩式拌菠菜，调味与本页蒜醋汁配方不同。"
       }
     },
     "dish-44": {
@@ -244,6 +268,18 @@
         "license": "CC BY 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_fried_pork_with_pepper.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-52": {
+      "image": "assets/dishes/dish-52.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "2016-08-20 Stir fried beef slices with celery in a Beijing Restaurant anagoria.jpg",
+        "author": "Anagoria",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2016-08-20_Stir_fried_beef_slices_with_celery_in_a_Beijing_Restaurant_anagoria.jpg",
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
@@ -331,6 +367,18 @@
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
       }
     },
+    "dish-68": {
+      "image": "assets/dishes/dish-68.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "Haemultang.jpg",
+        "author": "Brücke-Osteuropa",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Haemultang.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。 配图为韩式海鲜汤，海鲜品种及配菜可能不同。"
+      }
+    },
     "dish-71": {
       "image": "assets/dishes/dish-71.jpg",
       "version": 2,
@@ -341,6 +389,30 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "source": "https://commons.wikimedia.org/wiki/File:Chicken_feet._Hong_Kong._(16841735339).jpg",
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-75": {
+      "image": "assets/dishes/dish-75.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "Galbi-tang.jpg",
+        "author": "Korean Culture and Information Service",
+        "license": "KOGL Type 1",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://commons.wikimedia.org/wiki/File:Galbi-tang.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。 配图为韩式牛肋排清汤，含人参、红枣等配料；本页为姜葱清炖版本。"
+      }
+    },
+    "dish-80": {
+      "image": "assets/dishes/dish-80.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "Korean bean sprout soup-Kongnamulguk-01.jpg",
+        "author": "by HapaK at Flickr",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Korean_bean_sprout_soup-Kongnamulguk-01.jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。 配图为韩式黄豆芽清汤，调味及摆盘可能不同。"
       }
     },
     "dish-81": {
@@ -365,6 +437,42 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "source": "https://commons.wikimedia.org/wiki/File:BOILED_OR_STEAMED_OKRA_FROM_GARDEN_TO_TABLE.jpg",
         "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-88": {
+      "image": "assets/dishes/dish-88.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "HK 長洲 Cheung Chau 興樂海鮮 Hing Lok Seafoods Restaurant black bean 豆豉 pan fried shell Sept-2013.JPG",
+        "author": "Lauyuenkuema3",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:HK_%E9%95%B7%E6%B4%B2_Cheung_Chau_%E8%88%88%E6%A8%82%E6%B5%B7%E9%AE%AE_Hing_Lok_Seafoods_Restaurant_black_bean_%E8%B1%86%E8%B1%89_pan_fried_shell_Sept-2013.JPG",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。 配图为豆豉炒花蛤，调味与本页家常炒法可能不同。"
+      }
+    },
+    "dish-89": {
+      "image": "assets/dishes/dish-89.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "Spinach Tofu Soup - 菠菜豆腐湯 (Emerald & White Jade Soup - 翡翠白玉湯).jpg",
+        "author": "NeoBatfreak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Spinach_Tofu_Soup_-_%E8%8F%A0%E8%8F%9C%E8%B1%86%E8%85%90%E6%B9%AF_(Emerald_%26_White_Jade_Soup_-_%E7%BF%A1%E7%BF%A0%E7%99%BD%E7%8E%89%E6%B9%AF).jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。"
+      }
+    },
+    "dish-91": {
+      "image": "assets/dishes/dish-91.jpg",
+      "version": 3,
+      "imageCredit": {
+        "title": "Sichuan's Spicy Green Beans at Sichuan Restaurant, Acton, London (4466367167).jpg",
+        "author": "Ewan Munro from London, UK",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sichuan%27s_Spicy_Green_Beans_at_Sichuan_Restaurant,_Acton,_London_(4466367167).jpg",
+        "changes": "Wikimedia 缩略图；页面按容器裁切显示，未修改图片文件。 配图为肉末炒四季豆，本页配方采用肉丝。"
       }
     }
   };
